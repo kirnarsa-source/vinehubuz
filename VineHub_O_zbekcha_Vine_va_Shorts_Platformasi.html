@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VineHub — O'zbekcha Vine va Shorts Platformasi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg: #0a0c10;
+      --surface: #12161f;
+      --surface-2: #191f2c;
+      --border: #232b3d;
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --nav-bg: rgba(10, 12, 16, 0.9);
+      --accent-1: #ff4d4f;
+      --accent-2: #ff8a00;
+    }
+
+    html.light {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f7;
+      --border: #dde3ee;
+      --text: #0f172a;
+      --muted: #526077;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .brand-gradient {
+      background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
+    }
+
+    .brand-text-gradient {
+      background: linear-gradient(135deg, #ff5e57 0%, #ff9f1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .glass-nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .surface-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 138, 0, 0.45);
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    .surface-muted {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .pill-scroll {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Vertical Shorts Feed */
+    .shorts-scroller {
+      height: calc(100vh - 76px);
+      max-height: 820px;
+      min-height: 520px;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .shorts-scroller::-webkit-scrollbar { display: none; }
+
+    .short-slide {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 0;
+    }
+
+    .short-frame {
+      position: relative;
+      height: 100%;
+      max-height: 100%;
+      aspect-ratio: 9 / 16;
+      max-width: min(100%, 420px);
+      width: 100%;
+      background: #05070b;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-backdrop {
+      background: rgba(5, 7, 11, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .heart-pop {
+      animation: heartPop 0.3s ease;
+    }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .spinner {
+      border: 3px solid rgba(255, 138, 0, 0.2);
+      border-top-color: #ff8a00;
+      border-radius: 9999px;
+      width: 24px;
+      height: 24px;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Single-Line Navigation -->
+  <header class="glass-nav sticky top-0 z-40 w-full">
+    <div class="max-w-7xl mx-auto px-2.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-3 overflow-hidden">
+      <!-- Brand -->
+      <button id="brandBtn" type="button" class="flex items-center gap-1.5 sm:gap-2 shrink-0 focus:outline-none">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl brand-gradient flex items-center justify-center shadow-lg shadow-orange-500/20">
+          <i data-lucide="play" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white fill-white ml-0.5"></i>
+        </span>
+        <span class="text-base sm:text-xl font-extrabold tracking-tight">
+          Vine<span class="brand-text-gradient">Hub</span>
+        </span>
+      </button>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex flex-1 max-w-md mx-2 relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--muted)"></i>
+        <input
+          id="searchInputDesktop"
+          type="text"
+          placeholder="Video, Shorts yoki vayner qidirish..."
+          class="w-full surface-muted rounded-full pl-10 pr-9 py-2 text-sm placeholder-slate-400 focus:outline-none focus:border-orange-500/70 transition"
+          style="color: var(--text)"
+        />
+        <button id="clearSearchDesktop" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 opacity-70 hover:opacity-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Nav Tabs -->
+      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="navHomeBtn" type="button" class="w-8 h-8 sm:w-auto sm:px-3.5 sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap inline-flex items-center justify-center gap-1.5">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Asosiy</span>
+        </button>
+        <button id="navShortsBtn" type="button" class="px-2 sm:px-3.5 h-8 sm:h-auto sm:py-1.5 rounded-full text-xs sm:text-sm font-semibold transition whitespace-nowrap inline-flex items-center gap-1">
+          <i data-lucide="zap" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span class="hidden xs:inline sm:inline">Shorts</span>
+        </button>
+        <button id="navChannelsBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap hidden sm:inline-flex items-center gap-1.5">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Kanallar</span>
+        </button>
+        <button id="navSavedBtn" type="button" class="px-2 sm:px-3 h-8 sm:h-auto sm:py-1.5 rounded-full text-xs sm:text-sm font-medium transition whitespace-nowrap inline-flex items-center gap-1">
+          <i data-lucide="bookmark" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+          <span id="savedCountBadge" class="px-1.5 py-0.5 text-[10px] rounded-full bg-orange-500/20 text-orange-400 font-bold">0</span>
+        </button>
+        <button id="themeToggleBtn" type="button" title="Yorug'/Qorong'i rejim" class="w-8 h-8 sm:w-9 sm:h-9 rounded-full surface-muted flex items-center justify-center hover:border-orange-500/50 transition shrink-0">
+          <i id="themeIcon" data-lucide="sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
+        </button>
+        <button id="openAddModalBtn" type="button" class="w-8 h-8 lg:w-auto lg:px-3.5 lg:py-1.5 rounded-full text-xs sm:text-sm font-semibold text-white brand-gradient hover:opacity-95 transition shadow-md shadow-orange-500/20 whitespace-nowrap inline-flex items-center justify-center gap-1 shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span class="hidden lg:inline">Qo'shish</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div id="mobileSearchWrap" class="md:hidden px-3 pb-2.5">
+      <div class="relative">
+        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" style="color: var(--muted)"></i>
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Video yoki vayner qidirish..."
+          class="w-full surface-muted rounded-full pl-10 pr-9 py-1.5 text-sm placeholder-slate-400 focus:outline-none focus:border-orange-500/70 transition"
+          style="color: var(--text)"
+        />
+        <button id="clearSearchMobile" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 opacity-70 hover:opacity-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- VIEW: HOME / SAVED (Inline Player + Infinite Grid) -->
+    <section id="homeView" class="space-y-5">
+
+      <!-- Inline Watch Stage (Plays right inside the site!) -->
+      <div id="watchStage" class="surface-card rounded-2xl overflow-hidden shadow-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Main Embedded Player -->
+          <div class="lg:col-span-8 flex flex-col">
+            <div class="relative aspect-video bg-black w-full overflow-hidden">
+              <div id="stagePlaceholder" class="absolute inset-0 cursor-pointer group">
+                <img id="stageThumb" src="" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent flex items-center justify-center">
+                  <button id="stageStartBtn" type="button" class="w-[74px] h-[52px] rounded-2xl bg-[#ff0000] hover:bg-[#e60000] flex items-center justify-center shadow-2xl group-hover:scale-110 transition">
+                    <i data-lucide="play" class="w-7 h-7 text-white fill-white ml-1"></i>
+                  </button>
+                </div>
+                <span id="stageDurationOverlay" class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 text-xs font-semibold text-white"></span>
+              </div>
+              <iframe
+                id="stageIframe"
+                class="hidden w-full h-full"
+                src=""
+                title="VineHub pleer"
+                frameborder="0"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+
+            <!-- Inline Controls Bar -->
+            <div class="p-4 sm:p-5 space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1.5 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="stageCreatorAvatar" class="w-7 h-7 rounded-full text-[11px] font-bold text-white flex items-center justify-center shrink-0"></span>
+                    <button id="stageCreatorBtn" type="button" class="text-sm font-semibold hover:text-orange-400 transition"></button>
+                    <span id="stageTypeBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-orange-500/15 text-orange-400"></span>
+                  </div>
+                  <h2 id="stageTitle" class="text-base sm:text-xl font-bold leading-snug"></h2>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border)">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <button id="stageLikeBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-muted text-xs sm:text-sm font-semibold hover:border-rose-500/50 transition">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span id="stageLikeCount">0</span>
+                  </button>
+                  <button id="stageSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-muted text-xs sm:text-sm font-medium hover:border-orange-500/50 transition">
+                    <i data-lucide="bookmark" class="w-4 h-4"></i>
+                    <span id="stageSaveText">Saqlash</span>
+                  </button>
+                  <button id="stageShareBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-muted text-xs sm:text-sm font-medium hover:border-orange-500/50 transition">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Ulashish</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center gap-1.5">
+                  <button id="stagePrevBtn" type="button" title="Oldingi" class="w-9 h-9 rounded-full surface-muted flex items-center justify-center hover:border-orange-500/50 transition">
+                    <i data-lucide="skip-back" class="w-4 h-4"></i>
+                  </button>
+                  <button id="stageRandomBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full brand-gradient text-white text-xs sm:text-sm font-semibold hover:opacity-95 transition">
+                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
+                    <span>Tasodifiy</span>
+                  </button>
+                  <button id="stageNextBtn" type="button" title="Keyingi" class="w-9 h-9 rounded-full surface-muted flex items-center justify-center hover:border-orange-500/50 transition">
+                    <i data-lucide="skip-forward" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Up Next Queue -->
+          <div class="lg:col-span-4 border-t lg:border-t-0 lg:border-l p-4 flex flex-col gap-3 max-h-[460px] lg:max-h-full" style="border-color: var(--border)">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="list-video" class="w-4 h-4 text-orange-400"></i>
+                Keyingi videolar
+              </h3>
+              <button id="openShortsFromStageBtn" type="button" class="text-xs font-semibold text-orange-400 hover:underline flex items-center gap-1">
+                Shorts ko'rish →
+              </button>
+            </div>
+            <div id="upNextList" class="flex-1 overflow-y-auto space-y-2 pr-1 pill-scroll max-h-[340px] lg:max-h-[420px]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creator Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pill-scroll pb-1" id="creatorPills"></div>
+
+      <!-- Secondary Filters -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 overflow-x-auto pill-scroll" id="formatPills"></div>
+        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+          <span id="resultCountLabel" class="text-xs sm:text-sm" style="color: var(--muted)"></span>
+          <select id="sortSelect" class="surface-muted rounded-xl px-3 py-1.5 text-xs sm:text-sm focus:outline-none focus:border-orange-500/70" style="color: var(--text)">
+            <option value="featured">Tavsiya etilgan</option>
+            <option value="liked">Eng ko'p layk</option>
+            <option value="shortest">Eng qisqa</option>
+            <option value="longest">Eng uzun</option>
+            <option value="alpha">Alifbo bo'yicha</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Infinite Video Grid -->
+      <div id="videoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden surface-card rounded-2xl p-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl surface-muted flex items-center justify-center mx-auto" style="color: var(--muted)">
+          <i data-lucide="video-off" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-base font-bold">Video topilmadi</h3>
+        <p id="emptyStateText" class="text-sm max-w-md mx-auto" style="color: var(--muted)"></p>
+        <button id="resetFiltersBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl surface-muted text-sm font-medium hover:border-orange-500/50 transition">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          Filtrlarni tozalash
+        </button>
+      </div>
+
+      <!-- Infinite Scroll Sentinel -->
+      <div id="gridSentinel" class="flex flex-col items-center justify-center py-6 gap-3">
+        <div id="gridLoader" class="hidden flex items-center gap-2 text-xs font-medium" style="color: var(--muted)">
+          <div class="spinner"></div>
+          <span>Yana videolar yuklanmoqda...</span>
+        </div>
+        <button id="loadMoreBtn" type="button" class="px-5 py-2.5 rounded-full surface-muted text-xs sm:text-sm font-semibold hover:border-orange-500/50 transition">
+          Yana yuklash (Cheksiz lenta)
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW: VERTICAL SHORTS (Swipe Top-to-Bottom Infinite Feed) -->
+    <section id="shortsView" class="hidden relative">
+      <div class="flex items-center justify-between gap-2 mb-2 px-1">
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg brand-gradient flex items-center justify-center">
+            <i data-lucide="zap" class="w-4 h-4 text-white fill-white"></i>
+          </span>
+          <div>
+            <h2 class="text-base font-bold leading-none">VineHub Shorts</h2>
+            <p class="text-[11px] mt-0.5" style="color: var(--muted)">Tepadan pastga suring — cheksiz kulgi</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="shortsPrevBtn" type="button" title="Oldingi short" class="w-9 h-9 rounded-full surface-muted flex items-center justify-center hover:border-orange-500/50 transition">
+            <i data-lucide="chevron-up" class="w-5 h-5"></i>
+          </button>
+          <button id="shortsNextBtn" type="button" title="Keyingi short" class="w-9 h-9 rounded-full surface-muted flex items-center justify-center hover:border-orange-500/50 transition">
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="shortsScroller" class="shorts-scroller"></div>
+    </section>
+
+    <!-- VIEW: CHANNELS DIRECTORY -->
+    <section id="channelsView" class="hidden space-y-5 fade-in">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-bold">Barcha vayner kanallar</h2>
+          <p class="text-sm" style="color: var(--muted)">10+ mashhur o'zbekcha kulgili kanallar bir joyda</p>
+        </div>
+        <button id="backHomeFromChannelsBtn" type="button" class="px-3.5 py-2 rounded-full surface-muted text-sm font-medium hover:border-orange-500/50 transition">
+          ← Asosiyga
+        </button>
+      </div>
+      <div id="channelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Add Video Modal -->
+  <div id="addVideoModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="surface-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl fade-in">
+      <div class="flex items-center justify-between px-5 py-4 border-b" style="border-color: var(--border)">
+        <h3 class="text-base font-bold flex items-center gap-2">
+          <i data-lucide="plus-circle" class="w-5 h-5 text-orange-400"></i>
+          Yangi video yoki Shorts qo'shish
+        </h3>
+        <button id="closeAddModalBtn" type="button" class="w-8 h-8 rounded-full surface-muted flex items-center justify-center transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="addVideoForm" class="p-5 space-y-4">
+        <div class="space-y-1.5">
+          <label for="newVideoUrl" class="block text-xs font-semibold">Video havolasi yoki 11 belgili ID</label>
+          <input id="newVideoUrl" type="text" required placeholder="https://... yoki video ID" class="w-full surface-muted rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-orange-500" style="color: var(--text)" />
+        </div>
+        <div class="space-y-1.5">
+          <label for="newVideoTitle" class="block text-xs font-semibold">Video nomi</label>
+          <input id="newVideoTitle" type="text" required placeholder="Masalan: Yangi kulgili vine" class="w-full surface-muted rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-orange-500" style="color: var(--text)" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <label for="newVideoCreator" class="block text-xs font-semibold">Kanal / Vayner</label>
+            <select id="newVideoCreator" class="w-full surface-muted rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500" style="color: var(--text)"></select>
+          </div>
+          <div class="space-y-1.5">
+            <label for="newVideoType" class="block text-xs font-semibold">Format</label>
+            <select id="newVideoType" class="w-full surface-muted rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-orange-500" style="color: var(--text)">
+              <option value="video">Katta video</option>
+              <option value="short">Shorts</option>
+            </select>
+          </div>
+        </div>
+        <div id="addFormError" class="hidden text-xs text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2"></div>
+        <div class="flex items-center justify-end gap-2 pt-2">
+          <button id="cancelAddBtn" type="button" class="px-4 py-2 rounded-full surface-muted text-sm font-medium transition">Bekor qilish</button>
+          <button type="submit" class="px-5 py-2 rounded-full brand-gradient text-sm font-semibold text-white hover:opacity-95 transition">Qo'shish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full surface-card border-orange-500/50 text-sm font-medium shadow-2xl flex items-center gap-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const CREATORS = [
+      { id: "Bobur Mansurov", initials: "BM", gradient: "from-red-500 to-orange-500", desc: "Kundalik hayot, oilaviy va ijtimoiy mavzulardagi eng mashhur vinelar." },
+      { id: "Bek Vines", initials: "BV", gradient: "from-amber-500 to-pink-500", desc: "Ko'cha pranklari, chellenjlar, parodiyalar va kulgili vaynlar." },
+      { id: "Anjanli bola", initials: "AB", gradient: "from-emerald-500 to-teal-500", desc: "Andijoncha samimiy hazillar, qisqa sketçlar va sara vaynlar." },
+      { id: "Mittivine", initials: "MV", gradient: "from-blue-500 to-indigo-500", desc: "Syujetli qisqa videolar, parodiyalar va kulgili filmlar." },
+      { id: "Mominlive", initials: "ML", gradient: "from-purple-500 to-fuchsia-500", desc: "Kino-kontent, yumoristik chiqishlar va to'plamlar." },
+      { id: "Ozod Shukrulloyev", initials: "OS", gradient: "from-cyan-500 to-blue-500", desc: "Oilaviy va do'stlar davrasidagi kulgili hayotiy lavhalar." },
+      { id: "Shahlo Alijonova", initials: "SA", gradient: "from-pink-500 to-rose-500", desc: "Qiziqarli qisqa vaynlar va eng sara chiqishlar." },
+      { id: "Zebo & Umid", initials: "ZU", gradient: "from-teal-500 to-emerald-600", desc: "Student hayoti, oilaviy va kulgili mini-seriallar." },
+      { id: "Azimchik Vines", initials: "AV", gradient: "from-orange-500 to-amber-500", desc: "Maktab va ko'cha hayotidan qisqa, zo'r prikollar." },
+      { id: "Abu & Donik", initials: "AD", gradient: "from-indigo-500 to-violet-500", desc: "Abu Vines, Donik va Bek Vines hamkorlikdagi epizodlari." },
+      { id: "To'plamlar", initials: "TP", gradient: "from-rose-500 to-red-600", desc: "Turli o'zbek vaynerlari ishtirokidagi miks va Shorts to'plamlari." }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      // Bobur Mansurov
+      { id: "S-UGqRQHtiY", title: "Bobur Mansurov — Yangi vinelar to’plami", creator: "Bobur Mansurov", duration: 2136, featured: true, isShort: false },
+      { id: "k_du67FcS0Q", title: "G’iybatchi Bobur | Yangi vine", creator: "Bobur Mansurov", duration: 1985, isShort: false },
+      { id: "93ca1nKh5cQ", title: "Bloger | O’zbekcha vine | Bobur Mansurov", creator: "Bobur Mansurov", duration: 2641, isShort: false },
+      { id: "c0RsweKDkgs", title: "Bobur Mansurov — Eng yaxshi kulgili lavhalar", creator: "Bobur Mansurov", duration: 2013, isShort: false },
+      { id: "9-fUf0GF-og", title: "Bobur Mansurov vinelar to‘plami | Prikollar", creator: "Bobur Mansurov", duration: 1888, isShort: false },
+      { id: "Sj7Iv2HS0wc", title: "Bobur Hindda | Yangi kulgili video", creator: "Bobur Mansurov", duration: 1309, isShort: false },
+
+      // Bek Vines
+      { id: "HpJwBb9J5r4", title: "Eng zo'r vaynlar to'plami 2026 | 30 daqiqa kulgu", creator: "Bek Vines", duration: 1837, featured: true, isShort: false },
+      { id: "luGN0-TZUm8", title: "Bek Vines — Ko'cha va uydagi eng kulgili vaynlar", creator: "Bek Vines", duration: 695, isShort: false },
+      { id: "hMgcIKeoOBE", title: "Bek Vines va Abdurahmon Mufid — Bir chelak suv", creator: "Bek Vines", duration: 1542, isShort: false },
+      { id: "YZWSMaTHqWk", title: "Bek Vines — Barchasi bir videoda", creator: "Bek Vines", duration: 1473, isShort: false },
+      { id: "4ZqCfDslwVk", title: "Bek Vines — Super vaynlar va kutilmagan vaziyatlar", creator: "Bek Vines", duration: 1028, isShort: false },
+      { id: "wbOTSLzqI7A", title: "Bek Vines — Kulgi va hazil dasturi (Top 10)", creator: "Bek Vines", duration: 617, isShort: false },
+      { id: "mwZIQf8M8XE", title: "Bek Vines — “Ko’rberamiz”", creator: "Bek Vines", duration: 116, isShort: true },
+      { id: "jcT7UeF71aM", title: "Bek Vines — Massa Dior Production (Parodiya)", creator: "Bek Vines", duration: 42, isShort: true },
+
+      // Anjanli bola
+      { id: "L47wt-YHX8E", title: "Anjanli boladan eng sara vinelar to’plami", creator: "Anjanli bola", duration: 642, featured: true, isShort: false },
+      { id: "O0-djLIWq6E", title: "Anjanli Bola — Vaynlar to'plami 2026", creator: "Anjanli bola", duration: 1787, isShort: false },
+      { id: "QrotPFppKy4", title: "Anjanli boladan yangilari", creator: "Anjanli bola", duration: 545, isShort: false },
+      { id: "CT6iZhdq7Vw", title: "Anjanli boladan eng saralari", creator: "Anjanli bola", duration: 395, isShort: false },
+      { id: "iAmkxqatWmA", title: "Anjanli bola yangilari to'plam", creator: "Anjanli bola", duration: 357, isShort: false },
+      { id: "SUf0CoMQlwk", title: "Anjanli boladan yangilari (Maxsus son)", creator: "Anjanli bola", duration: 364, isShort: false },
+
+      // Mittivine
+      { id: "-MSPJGtw9ks", title: "Ijodkor Kelin | Mittivine", creator: "Mittivine", duration: 182, featured: true, isShort: true },
+      { id: "WrjbCKXudXw", title: "Ichishni tashladim | Mittivine", creator: "Mittivine", duration: 182, isShort: true },
+      { id: "2XBJl9c27lI", title: "Çala Bloger | Mittivine", creator: "Mittivine", duration: 182, isShort: true },
+      { id: "dtti2OL7jLc", title: "Mittivine — Buni ham o'ziga yarasha gashti bor", creator: "Mittivine", duration: 118, isShort: true },
+      { id: "MrVhW2Z8f20", title: "Mittivine — 1 mln $ yoki sevgi?", creator: "Mittivine", duration: 841, isShort: false },
+      { id: "B6U4IETftWw", title: "KASHA #film | Mittivine", creator: "Mittivine", duration: 2360, isShort: false },
+
+      // Mominlive
+      { id: "LcqXKxNxDbA", title: "Yaxshi advokat emaskan | Mominlive", creator: "Mominlive", duration: 182, isShort: true },
+      { id: "uiGYJsfPIaI", title: "JUMANJI | Xavfli o'yin | Mominlive", creator: "Mominlive", duration: 213, isShort: false },
+      { id: "UT0I2e8rRX0", title: "Mo'min Live vinelar to'plami", creator: "Mominlive", duration: 1913, isShort: false },
+      { id: "QG7tEeQjyVQ", title: "Mominlive — 102 ta videolari to'plami", creator: "Mominlive", duration: 8888, isShort: false },
+
+      // Ozod Shukrulloyev
+      { id: "-XD33W1CrgM", title: "Uvol bo’lmasin deydiganlar | Ozod Shukrulloyev", creator: "Ozod Shukrulloyev", duration: 28, isShort: true },
+      { id: "z5BD99XxQOo", title: "Ozod, Maftuna, Indira — Oilaviy kulgili videolar", creator: "Ozod Shukrulloyev", duration: 287, isShort: false },
+      { id: "jH1c-ykrbyw", title: "Ozod Shukrulloyev — Eng sara vinelar toʻplami", creator: "Ozod Shukrulloyev", duration: 3822, isShort: false },
+
+      // Shahlo Alijonova
+      { id: "qKB3lpn7nLo", title: "Shahlo Alijonova — Sara vaynlar to‘plami", creator: "Shahlo Alijonova", duration: 399, isShort: false },
+      { id: "EoqonWa7EyM", title: "Shahlo Alijonova — Hayotiy kulgili lavhalar", creator: "Shahlo Alijonova", duration: 224, isShort: false },
+      { id: "YKIhajzLRZs", title: "Yoshlikka qaytib | Shahlo Alijonova", creator: "Shahlo Alijonova", duration: 97, isShort: true },
+      { id: "f5oT0YKCjac", title: "Shahlo Alijonova — Qisqa prikol", creator: "Shahlo Alijonova", duration: 14, isShort: true },
+      { id: "mf_dzeDjvQE", title: "Shahlo Alijonova yangi vayn to'plam", creator: "Shahlo Alijonova", duration: 129, isShort: true },
+
+      // Zebo & Umid
+      { id: "7qjQDkds2DM", title: "Zebo green card yutdi | Student", creator: "Zebo & Umid", duration: 227, isShort: false },
+      { id: "_IVpALzPTzo", title: "Zebo qulupnay oy bo'ldi | Student", creator: "Zebo & Umid", duration: 231, isShort: false },
+      { id: "5qacx_yARW0", title: "Matizni 2 ga bo'lib tashladi | Zebo & Umid", creator: "Zebo & Umid", duration: 211, isShort: false },
+      { id: "xzkLpjkVDSA", title: "Zebo mashka oyladanmi? | Student", creator: "Zebo & Umid", duration: 227, isShort: false },
+      { id: "iGg2nzhNJqI", title: "Zebo & Umid — Eng so'nggilari bittada", creator: "Zebo & Umid", duration: 2226, isShort: false },
+      { id: "AMM5oLQKszc", title: "Orzular | Zebo Rahimova vaynlari", creator: "Zebo & Umid", duration: 314, isShort: false },
+
+      // Azimchik Vines
+      { id: "fBy-ddnwkfk", title: "Azimchik Vines — Maktab haqida barcha qismlar", creator: "Azimchik Vines", duration: 1628, isShort: false },
+      { id: "_MTTaJ-dWKk", title: "Azimchik — Vinelar to'plami", creator: "Azimchik Vines", duration: 523, isShort: false },
+      { id: "NZZWr_QAyT0", title: "Azimchik — Yangi vaynlar to'plami", creator: "Azimchik Vines", duration: 681, isShort: false },
+      { id: "2Jpgu8wLumA", title: "Shunaqasiyam bo'p turadi | Azimchik Vines", creator: "Azimchik Vines", duration: 65, isShort: true },
+      { id: "lhw3K3vYdnw", title: "Boshqa qaytarilmidi | Azimchik Vines", creator: "Azimchik Vines", duration: 60, isShort: true },
+      { id: "CArJioqlvj8", title: "Azimchik qisqa prikol", creator: "Azimchik Vines", duration: 15, isShort: true },
+
+      // Abu & Donik
+      { id: "WZyzQZrReq0", title: "Top 10 ta o'zbekcha vayn (Abuvines bilan)", creator: "Abu & Donik", duration: 818, isShort: false },
+      { id: "m8RcgPRN7Lk", title: "Abuvines bilan unutilmas epizodlar", creator: "Abu & Donik", duration: 613, isShort: false },
+      { id: "Mbs8L7xG3Pw", title: "Abu va Donik — Eng qiziq kulgili holatlar", creator: "Abu & Donik", duration: 362, isShort: false },
+
+      // Shorts & To'plamlar
+      { id: "7ubZ8ALjZZY", title: "Murad Buharskiy yangisi — qisqa vine", creator: "To'plamlar", duration: 45, isShort: true },
+      { id: "_i_ZpuYA4PY", title: "Hammasi siz uchun dadajonisi | Prikol", creator: "To'plamlar", duration: 28, isShort: true },
+      { id: "55GhEgM4N1E", title: "Bugun kayfiyatni koʻtaramiz | Qisqa vayn", creator: "To'plamlar", duration: 31, isShort: true },
+      { id: "p_-lygsv-6o", title: "Yangi vineslar to'plami | Kulgili videolar", creator: "To'plamlar", duration: 521, isShort: false },
+      { id: "_IlwkQnoEIE", title: "Kulgili videolar to'plami 2026", creator: "To'plamlar", duration: 622, isShort: false },
+      { id: "iA78agyzrC8", title: "Kulgili videolar bizda | Akbarshoh Tojiddinov", creator: "To'plamlar", duration: 428, isShort: false }
+    ];
+
+    const FORMAT_FILTERS = [
+      { id: "all", label: "Barchasi" },
+      { id: "video", label: "Katta videolar" },
+      { id: "short", label: "Shorts / Qisqa" },
+      { id: "long", label: "To'plam (20+ daq)" }
+    ];
+
+    // Safe localStorage
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function saveStorage(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    // Persistent state
+    let customVideos = loadStorage("vinehub_custom_videos", []);
+    let savedIds = new Set(loadStorage("vinehub_saved_ids", []));
+    let likedIds = new Set(loadStorage("vinehub_liked_ids", []));
+    let likeCounts = loadStorage("vinehub_like_counts", {}); // user likes only (starts from 0 per video)
+    let isLightMode = loadStorage("vinehub_theme", "dark") === "light";
+
+    // UI state
+    let activeView = "home"; // "home" | "shorts" | "channels" | "saved"
+    let activeCreator = "Barchasi";
+    let activeFormat = "all";
+    let searchQuery = "";
+    let sortBy = "featured";
+    let currentVideoId = DEFAULT_VIDEOS[0].id;
+    let isStagePlaying = false;
+
+    // Infinite scroll state
+    const GRID_BATCH = 12;
+    let gridRenderedCount = 0;
+    let gridCycleIndex = 0;
+    let isGridLoading = false;
+
+    let shortsList = [];
+    let shortsObserver = null;
+    let activeShortSlot = null;
+
+    function getAllVideos() {
+      return [...customVideos, ...DEFAULT_VIDEOS];
+    }
+
+    function getLikeCount(id) {
+      return likeCounts[id] || (likedIds.has(id) ? 1 : 0);
+    }
+
+    function getCreatorMeta(name) {
+      return CREATORS.find(c => c.id === name) || { id: name, initials: "VH", gradient: "from-orange-500 to-red-500", desc: "Kulgili videolar" };
+    }
+
+    function formatDuration(sec) {
+      if (!sec || isNaN(sec)) return "HD";
+      const s = Math.floor(sec);
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return h > 0
+        ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`
+        : `${m}:${String(r).padStart(2, "0")}`;
+    }
+
+    function getThumb(id) {
+      return `https://img.youtube.com/vi/${encodeURIComponent(id)}/hqdefault.jpg`;
+    }
+
+    function getEmbedUrl(id, autoplay = 1, loop = 0, useNoCookie = false) {
+      const host = useNoCookie ? "https://www.youtube-nocookie.com" : "https://www.youtube.com";
+      const base = `${host}/embed/${encodeURIComponent(id)}`;
+      const params = [
+        `autoplay=${autoplay}`,
+        `rel=0`,
+        `iv_load_policy=3`,
+        `playsinline=1`
+      ];
+      if (loop) {
+        params.push(`loop=1`, `playlist=${encodeURIComponent(id)}`);
+      }
+      return `${base}?${params.join("&")}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function extractVideoId(input) {
+      const t = (input || "").trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(t)) return t;
+      const patterns = [
+        /[?&]v=([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /\/shorts\/([a-zA-Z0-9_-]{11})/,
+        /\/embed\/([a-zA-Z0-9_-]{11})/
+      ];
+      for (const p of patterns) {
+        const m = t.match(p);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Havola nusxalandi!")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Havola nusxalandi!"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function toggleLike(id, triggerBtn) {
+      if (likedIds.has(id)) {
+        likedIds.delete(id);
+        likeCounts[id] = Math.max(0, (likeCounts[id] || 1) - 1);
+      } else {
+        likedIds.add(id);
+        likeCounts[id] = (likeCounts[id] || 0) + 1;
+        if (triggerBtn) {
+          triggerBtn.classList.remove("heart-pop");
+          void triggerBtn.offsetWidth;
+          triggerBtn.classList.add("heart-pop");
+        }
+      }
+      saveStorage("vinehub_liked_ids", Array.from(likedIds));
+      saveStorage("vinehub_like_counts", likeCounts);
+      syncLikeUI(id);
+    }
+
+    function syncLikeUI(id) {
+      const liked = likedIds.has(id);
+      const count = getLikeCount(id);
+
+      if (currentVideoId === id) {
+        const sBtn = document.getElementById("stageLikeBtn");
+        sBtn.className = liked
+          ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-rose-500/20 border border-rose-500/50 text-rose-400 text-xs sm:text-sm font-semibold transition"
+          : "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-muted text-xs sm:text-sm font-semibold hover:border-rose-500/50 transition";
+        sBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4 ${liked ? "fill-rose-500 text-rose-500" : ""}"></i><span id="stageLikeCount">${count}</span>`;
+      }
+
+      document.querySelectorAll(`[data-like-id="${CSS.escape(id)}"]`).forEach(btn => {
+        const isShortRail = btn.dataset.rail === "1";
+        const icon = btn.querySelector("svg, i");
+        const countSpan = btn.querySelector(".like-count");
+        if (countSpan) countSpan.textContent = count;
+        if (isShortRail) {
+          btn.classList.toggle("text-rose-500", liked);
+        } else {
+          btn.className = liked
+            ? "inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-xs font-semibold transition"
+            : "inline-flex items-center gap-1 px-2 py-1 rounded-lg surface-muted text-xs font-medium hover:text-rose-400 transition";
+        }
+        if (icon) {
+          icon.classList.toggle("fill-rose-500", liked);
+          icon.classList.toggle("text-rose-500", liked);
+        }
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSave(id) {
+      if (savedIds.has(id)) {
+        savedIds.delete(id);
+        showToast("Saqlanganlardan olib tashlandi");
+      } else {
+        savedIds.add(id);
+        showToast("Saqlanganlarga qo'shildi");
+      }
+      saveStorage("vinehub_saved_ids", Array.from(savedIds));
+      document.getElementById("savedCountBadge").textContent = savedIds.size;
+
+      if (currentVideoId === id) {
+        updateStageSaveBtn(id);
+      }
+
+      document.querySelectorAll(`[data-save-id="${CSS.escape(id)}"]`).forEach(btn => {
+        const saved = savedIds.has(id);
+        const icon = btn.querySelector("svg, i");
+        if (icon) icon.classList.toggle("fill-orange-400", saved);
+        btn.classList.toggle("text-orange-400", saved);
+      });
+
+      if (activeView === "saved") {
+        resetAndRenderGrid();
+      }
+    }
+
+    function updateStageSaveBtn(id) {
+      const saved = savedIds.has(id);
+      const btn = document.getElementById("stageSaveBtn");
+      btn.className = saved
+        ? "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-orange-500/20 border border-orange-500/50 text-orange-400 text-xs sm:text-sm font-semibold transition"
+        : "inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full surface-muted text-xs sm:text-sm font-medium hover:border-orange-500/50 transition";
+      btn.innerHTML = `<i data-lucide="bookmark" class="w-4 h-4 ${saved ? "fill-orange-400" : ""}"></i><span id="stageSaveText">${saved ? "Saqlangan" : "Saqlash"}</span>`;
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function getFilteredVideos() {
+      let list = getAllVideos();
+
+      if (activeView === "saved") {
+        list = list.filter(v => savedIds.has(v.id));
+      }
+      if (activeCreator !== "Barchasi") {
+        list = list.filter(v => v.creator === activeCreator);
+      }
+      if (activeFormat === "short") {
+        list = list.filter(v => v.isShort || (v.duration > 0 && v.duration <= 185));
+      } else if (activeFormat === "video") {
+        list = list.filter(v => !v.isShort && (v.duration === 0 || v.duration > 185));
+      } else if (activeFormat === "long") {
+        list = list.filter(v => v.duration >= 1200);
+      }
+
+      const q = searchQuery.trim().toLowerCase();
+      if (q) {
+        list = list.filter(v =>
+          v.title.toLowerCase().includes(q) ||
+          v.creator.toLowerCase().includes(q)
+        );
+      }
+
+      if (sortBy === "liked") {
+        list = [...list].sort((a, b) => getLikeCount(b.id) - getLikeCount(a.id));
+      } else if (sortBy === "shortest") {
+        list = [...list].sort((a, b) => (a.duration || 99999) - (b.duration || 99999));
+      } else if (sortBy === "longest") {
+        list = [...list].sort((a, b) => (b.duration || 0) - (a.duration || 0));
+      } else if (sortBy === "alpha") {
+        list = [...list].sort((a, b) => a.title.localeCompare(b.title));
+      } else {
+        list = [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      }
+      return list;
+    }
+
+    function loadIntoStage(videoId, autoplay = true) {
+      const video = getAllVideos().find(v => v.id === videoId);
+      if (!video) return;
+      currentVideoId = video.id;
+      const meta = getCreatorMeta(video.creator);
+
+      document.getElementById("stageThumb").src = getThumb(video.id);
+      document.getElementById("stageDurationOverlay").textContent = formatDuration(video.duration);
+      const av = document.getElementById("stageCreatorAvatar");
+      av.className = `w-7 h-7 rounded-full bg-gradient-to-br ${meta.gradient} text-[11px] font-bold text-white flex items-center justify-center shrink-0`;
+      av.textContent = meta.initials;
+      document.getElementById("stageCreatorBtn").textContent = video.creator;
+      document.getElementById("stageTypeBadge").textContent = video.isShort ? "Shorts" : formatDuration(video.duration);
+      document.getElementById("stageTitle").textContent = video.title;
+
+      syncLikeUI(video.id);
+      updateStageSaveBtn(video.id);
+
+      const placeholder = document.getElementById("stagePlaceholder");
+      const iframe = document.getElementById("stageIframe");
+      if (autoplay) {
+        isStagePlaying = true;
+        placeholder.classList.add("hidden");
+        iframe.classList.remove("hidden");
+        iframe.src = getEmbedUrl(video.id, 1, 0);
+      } else {
+        isStagePlaying = false;
+        iframe.src = "";
+        iframe.classList.add("hidden");
+        placeholder.classList.remove("hidden");
+      }
+
+      renderUpNext();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderUpNext() {
+      const container = document.getElementById("upNextList");
+      const current = getAllVideos().find(v => v.id === currentVideoId);
+      const pool = getAllVideos().filter(v => v.id !== currentVideoId);
+      const ranked = pool
+        .sort((a, b) => (b.creator === current?.creator ? 1 : 0) - (a.creator === current?.creator ? 1 : 0))
+        .slice(0, 8);
+
+      container.innerHTML = ranked.map(v => `
+        <button type="button" data-stage-id="${escapeHtml(v.id)}" class="w-full flex items-center gap-2.5 p-2 rounded-xl surface-muted hover:border-orange-500/50 text-left transition group">
+          <div class="relative w-24 h-14 rounded-lg overflow-hidden shrink-0 bg-black">
+            <img src="${getThumb(v.id)}" alt="" class="w-full h-full object-cover group-hover:scale-105 transition" />
+            <span class="absolute bottom-1 right-1 px-1 py-0.2 rounded bg-black/80 text-[10px] font-semibold text-white">${formatDuration(v.duration)}</span>
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold line-clamp-2 leading-snug">${escapeHtml(v.title)}</p>
+            <p class="text-[11px] truncate mt-0.5" style="color: var(--muted)">${escapeHtml(v.creator)}</p>
+          </div>
+        </button>
+      `).join("");
+
+      container.querySelectorAll("[data-stage-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          loadIntoStage(btn.dataset.stageId, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderCreatorPills() {
+      const container = document.getElementById("creatorPills");
+      const names = ["Barchasi", ...CREATORS.map(c => c.id)];
+      const all = getAllVideos();
+      container.innerHTML = names.map(name => {
+        const active = activeCreator === name;
+        const count = name === "Barchasi" ? all.length : all.filter(v => v.creator === name).length;
+        return `
+          <button type="button" data-creator="${escapeHtml(name)}" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap transition flex items-center gap-1.5 border ${
+            active
+              ? "brand-gradient text-white border-transparent shadow-md shadow-orange-500/20"
+              : "surface-muted hover:border-orange-500/50"
+          }">
+            <span>${escapeHtml(name)}</span>
+            <span class="text-[11px] px-1.5 rounded-full ${active ? "bg-black/25 text-white" : "opacity-60"}">${count}</span>
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCreator = btn.dataset.creator;
+          renderCreatorPills();
+          resetAndRenderGrid();
+        });
+      });
+    }
+
+    function renderFormatPills() {
+      const container = document.getElementById("formatPills");
+      container.innerHTML = FORMAT_FILTERS.map(f => {
+        const active = activeFormat === f.id;
+        return `
+          <button type="button" data-format="${f.id}" class="px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition border ${
+            active
+              ? "bg-orange-500/20 text-orange-400 border-orange-500/50"
+              : "surface-muted hover:border-orange-500/40"
+          }">${escapeHtml(f.label)}</button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeFormat = btn.dataset.format;
+          renderFormatPills();
+          resetAndRenderGrid();
+        });
+      });
+    }
+
+    function buildCardHtml(v, uniqueKey) {
+      const meta = getCreatorMeta(v.creator);
+      const liked = likedIds.has(v.id);
+      const saved = savedIds.has(v.id);
+      const likes = getLikeCount(v.id);
+      return `
+        <article class="surface-card rounded-2xl overflow-hidden flex flex-col fade-in group" data-key="${escapeHtml(uniqueKey)}">
+          <div class="relative aspect-video bg-black overflow-hidden cursor-pointer" data-play-id="${escapeHtml(v.id)}">
+            <img src="${getThumb(v.id)}" alt="${escapeHtml(v.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden absolute inset-0 bg-gradient-to-br ${meta.gradient} flex items-center justify-center">
+              <span class="text-3xl font-extrabold text-white">${meta.initials}</span>
+            </div>
+            <div class="absolute inset-0 bg-black/10 group-hover:bg-black/25 transition flex items-center justify-center">
+              <span class="w-[58px] h-[40px] rounded-xl bg-[#ff0000]/92 group-hover:bg-[#ff0000] flex items-center justify-center group-hover:scale-110 transition shadow-xl">
+                <i data-lucide="play" class="w-5 h-5 text-white fill-white ml-0.5"></i>
+              </span>
+            </div>
+            ${v.isShort ? `<span class="absolute top-2 left-2 px-2 py-0.5 rounded-full brand-gradient text-[10px] font-bold text-white flex items-center gap-1"><i data-lucide="zap" class="w-3 h-3 fill-white"></i>Shorts</span>` : ""}
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/80 text-[11px] font-semibold text-white">${formatDuration(v.duration)}</span>
+          </div>
+
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+            <h3 class="text-sm font-semibold line-clamp-2 leading-snug cursor-pointer hover:text-orange-400 transition" data-play-id="${escapeHtml(v.id)}">${escapeHtml(v.title)}</h3>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <button type="button" data-filter-creator="${escapeHtml(v.creator)}" class="inline-flex items-center gap-1.5 min-w-0">
+                <span class="w-6 h-6 rounded-full bg-gradient-to-br ${meta.gradient} text-[10px] font-bold text-white flex items-center justify-center shrink-0">${meta.initials}</span>
+                <span class="text-xs truncate hover:text-orange-400" style="color: var(--muted)">${escapeHtml(v.creator)}</span>
+              </button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-like-id="${escapeHtml(v.id)}" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-xs transition ${liked ? "bg-rose-500/15 text-rose-400 font-semibold" : "surface-muted hover:text-rose-400"}">
+                  <i data-lucide="heart" class="w-3.5 h-3.5 ${liked ? "fill-rose-500 text-rose-500" : ""}"></i>
+                  <span class="like-count">${likes}</span>
+                </button>
+                <button type="button" data-save-id="${escapeHtml(v.id)}" class="w-7 h-7 rounded-lg surface-muted flex items-center justify-center transition ${saved ? "text-orange-400" : "hover:text-orange-400"}">
+                  <i data-lucide="bookmark" class="w-3.5 h-3.5 ${saved ? "fill-orange-400" : ""}"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardListeners(scope) {
+      scope.querySelectorAll("[data-play-id]").forEach(el => {
+        el.onclick = () => {
+          const vid = el.dataset.playId;
+          // If clicked on thumbnail container, play directly inside that card!
+          if (el.tagName === "DIV" && !el.querySelector("iframe")) {
+            el.innerHTML = `<iframe class="w-full h-full" src="${getEmbedUrl(vid, 1, 0)}" title="Video player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+            return;
+          }
+          loadIntoStage(vid, true);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+      });
+      scope.querySelectorAll("[data-like-id]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          toggleLike(btn.dataset.likeId, btn);
+        };
+      });
+      scope.querySelectorAll("[data-save-id]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          toggleSave(btn.dataset.saveId);
+        };
+      });
+      scope.querySelectorAll("[data-filter-creator]").forEach(btn => {
+        btn.onclick = (e) => {
+          e.stopPropagation();
+          activeCreator = btn.dataset.filterCreator;
+          activeView = "home";
+          syncView();
+          renderCreatorPills();
+        };
+      });
+    }
+
+    function resetAndRenderGrid() {
+      const grid = document.getElementById("videoGrid");
+      const empty = document.getElementById("emptyState");
+      const sentinel = document.getElementById("gridSentinel");
+      const filtered = getFilteredVideos();
+
+      grid.innerHTML = "";
+      gridRenderedCount = 0;
+      gridCycleIndex = 0;
+
+      document.getElementById("resultCountLabel").textContent = activeView === "home" ? `${filtered.length} ta bazada · Cheksiz lenta (∞)` : `${filtered.length} ta saqlangan`;
+
+      if (filtered.length === 0) {
+        empty.classList.remove("hidden");
+        sentinel.classList.add("hidden");
+        document.getElementById("emptyStateText").textContent =
+          activeView === "saved"
+            ? "Hozircha saqlangan videolar yo'q. Saqlash tugmasini bosing."
+            : "Qidiruv yoki filtr bo'yicha hech narsa topilmadi.";
+        return;
+      }
+
+      empty.classList.add("hidden");
+      sentinel.classList.remove("hidden");
+      appendGridBatch();
+    }
+
+    function appendGridBatch() {
+      if (isGridLoading) return;
+      const filtered = getFilteredVideos();
+      if (filtered.length === 0) return;
+
+      isGridLoading = true;
+      const loader = document.getElementById("gridLoader");
+      loader.classList.remove("hidden");
+
+      const grid = document.getElementById("videoGrid");
+      const fragment = document.createDocumentFragment();
+      const wrapper = document.createElement("div");
+
+      // Endless loop on Home view (for Saved view only render once)
+      const isInfinite = activeView === "home";
+      const batchSize = isInfinite ? GRID_BATCH : Math.min(GRID_BATCH, filtered.length - gridRenderedCount);
+
+      if (batchSize <= 0) {
+        loader.classList.add("hidden");
+        document.getElementById("loadMoreBtn").classList.add("hidden");
+        isGridLoading = false;
+        return;
+      }
+
+      document.getElementById("loadMoreBtn").classList.toggle("hidden", !isInfinite && gridRenderedCount + batchSize >= filtered.length);
+
+      for (let i = 0; i < batchSize; i++) {
+        const idx = (gridRenderedCount + i) % filtered.length;
+        const v = filtered[idx];
+        wrapper.innerHTML += buildCardHtml(v, `${v.id}_${gridCycleIndex}_${i}`);
+      }
+
+      gridRenderedCount += batchSize;
+      gridCycleIndex++;
+
+      while (wrapper.firstElementChild) {
+        fragment.appendChild(wrapper.firstElementChild);
+      }
+      grid.appendChild(fragment);
+      bindCardListeners(grid);
+      if (window.lucide) lucide.createIcons();
+
+      setTimeout(() => {
+        loader.classList.add("hidden");
+        isGridLoading = false;
+      }, 150);
+    }
+
+    // VERTICAL SHORTS (Infinite top-to-bottom swipe)
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getShortsPool() {
+      const all = getAllVideos();
+      const preferred = all.filter(v => v.isShort || (v.duration > 0 && v.duration <= 240));
+      const rest = all.filter(v => !preferred.includes(v));
+      return [...shuffle(preferred), ...shuffle(rest)];
+    }
+
+    function initShortsFeed() {
+      const scroller = document.getElementById("shortsScroller");
+      scroller.innerHTML = "";
+      shortsList = [];
+      activeShortSlot = null;
+
+      if (shortsObserver) shortsObserver.disconnect();
+      shortsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const slide = entry.target;
+          const idx = Number(slide.dataset.idx);
+          const container = slide.querySelector(".short-video-slot");
+          const videoId = slide.dataset.videoId;
+
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
+            if (activeShortSlot && activeShortSlot !== container) {
+              activeShortSlot.innerHTML = activeShortSlot.dataset.posterHtml || "";
+              activeShortSlot.querySelector(".short-poster")?.addEventListener("click", () => activateShortSlot(activeShortSlot, activeShortSlot.dataset.videoId));
+            }
+            activateShortSlot(container, videoId);
+            activeShortSlot = container;
+
+            // Infinite append near the end
+            if (idx >= shortsList.length - 3) {
+              appendShortsBatch(6);
+            }
+          }
+        });
+      }, { root: scroller, threshold: [0.65] });
+
+      appendShortsBatch(8);
+    }
+
+    function activateShortSlot(slot, videoId) {
+      if (!slot || slot.querySelector("iframe")) return;
+      slot.innerHTML = `<iframe class="w-full h-full" src="${getEmbedUrl(videoId, 1, 1)}" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+
+    function appendShortsBatch(count) {
+      const scroller = document.getElementById("shortsScroller");
+      const pool = getShortsPool();
+      const startIdx = shortsList.length;
+
+      for (let i = 0; i < count; i++) {
+        const v = pool[i % pool.length];
+        const idx = startIdx + i;
+        shortsList.push(v);
+        const meta = getCreatorMeta(v.creator);
+        const liked = likedIds.has(v.id);
+        const saved = savedIds.has(v.id);
+        const likes = getLikeCount(v.id);
+
+        const posterHtml = `
+          <div class="short-poster relative w-full h-full cursor-pointer">
+            <img src="${getThumb(v.id)}" alt="" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+              <span class="w-[68px] h-[48px] rounded-2xl bg-[#ff0000]/95 flex items-center justify-center shadow-2xl">
+                <i data-lucide="play" class="w-6 h-6 text-white fill-white ml-1"></i>
+              </span>
+            </div>
+          </div>
+        `;
+
+        const slide = document.createElement("div");
+        slide.className = "short-slide";
+        slide.dataset.idx = idx;
+        slide.dataset.videoId = v.id;
+        slide.innerHTML = `
+          <div class="short-frame">
+            <div class="short-video-slot w-full h-full" data-video-id="${escapeHtml(v.id)}">${posterHtml}</div>
+
+            <!-- Right Floating Action Rail -->
+            <div class="absolute right-3 bottom-20 flex flex-col items-center gap-4 z-10">
+              <button type="button" data-short-creator="${escapeHtml(v.creator)}" class="w-11 h-11 rounded-full bg-gradient-to-br ${meta.gradient} border-2 border-white text-xs font-extrabold text-white flex items-center justify-center shadow-lg">
+                ${meta.initials}
+              </button>
+
+              <button type="button" data-like-id="${escapeHtml(v.id)}" data-rail="1" class="flex flex-col items-center gap-1 ${liked ? "text-rose-500" : "text-white"} drop-shadow-lg transition">
+                <span class="w-11 h-11 rounded-full bg-black/45 backdrop-blur flex items-center justify-center">
+                  <i data-lucide="heart" class="w-6 h-6 ${liked ? "fill-rose-500 text-rose-500" : ""}"></i>
+                </span>
+                <span class="like-count text-xs font-bold">${likes}</span>
+              </button>
+
+              <button type="button" data-save-id="${escapeHtml(v.id)}" class="flex flex-col items-center gap-1 ${saved ? "text-orange-400" : "text-white"} drop-shadow-lg transition">
+                <span class="w-11 h-11 rounded-full bg-black/45 backdrop-blur flex items-center justify-center">
+                  <i data-lucide="bookmark" class="w-6 h-6 ${saved ? "fill-orange-400" : ""}"></i>
+                </span>
+                <span class="text-[11px] font-semibold">Saqlash</span>
+              </button>
+
+              <button type="button" data-share-id="${escapeHtml(v.id)}" class="flex flex-col items-center gap-1 text-white drop-shadow-lg transition">
+                <span class="w-11 h-11 rounded-full bg-black/45 backdrop-blur flex items-center justify-center">
+                  <i data-lucide="share-2" class="w-5 h-5"></i>
+                </span>
+                <span class="text-[11px] font-semibold">Ulashish</span>
+              </button>
+            </div>
+
+            <!-- Bottom Metadata Overlay -->
+            <div class="pointer-events-none absolute left-0 right-16 bottom-0 p-4 bg-gradient-to-t from-black/90 via-black/45 to-transparent">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur text-xs font-bold text-white">@${escapeHtml(v.creator)}</span>
+              </div>
+              <p class="text-sm font-semibold text-white line-clamp-2 drop-shadow">${escapeHtml(v.title)}</p>
+            </div>
+          </div>
+        `;
+
+        const slot = slide.querySelector(".short-video-slot");
+        slot.dataset.posterHtml = posterHtml;
+
+        slide.querySelector("[data-like-id]").addEventListener("click", (e) => {
+          toggleLike(v.id, e.currentTarget);
+        });
+        slide.querySelector("[data-save-id]").addEventListener("click", () => toggleSave(v.id));
+        slide.querySelector("[data-share-id]").addEventListener("click", () => copyText(`https://www.youtube.com/watch?v=${v.id}`));
+        slide.querySelector("[data-short-creator]").addEventListener("click", () => {
+          activeCreator = v.creator;
+          activeView = "home";
+          syncView();
+          renderCreatorPills();
+        });
+
+        scroller.appendChild(slide);
+        shortsObserver.observe(slide);
+      }
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function scrollShortsBy(direction) {
+      const scroller = document.getElementById("shortsScroller");
+      scroller.scrollBy({ top: direction * scroller.clientHeight, behavior: "smooth" });
+    }
+
+    // Channels Directory
+    function renderChannels() {
+      const grid = document.getElementById("channelsGrid");
+      const all = getAllVideos();
+      grid.innerHTML = CREATORS.map(c => {
+        const count = all.filter(v => v.creator === c.id).length;
+        return `
+          <div class="surface-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${c.gradient} flex items-center justify-center text-white font-extrabold text-base shadow-lg shrink-0">${c.initials}</div>
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold truncate">${escapeHtml(c.id)}</h3>
+                  <p class="text-xs text-orange-400 font-semibold">${count} ta video</p>
+                </div>
+              </div>
+              <p class="text-sm leading-relaxed" style="color: var(--muted)">${escapeHtml(c.desc)}</p>
+            </div>
+            <button type="button" data-open-creator="${escapeHtml(c.id)}" class="w-full py-2.5 rounded-full surface-muted hover:border-orange-500/50 text-sm font-semibold transition">
+              Videolarini ko'rish →
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-open-creator]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCreator = btn.dataset.openCreator;
+          activeView = "home";
+          syncView();
+          renderCreatorPills();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function syncNavState() {
+      const map = {
+        home: document.getElementById("navHomeBtn"),
+        shorts: document.getElementById("navShortsBtn"),
+        channels: document.getElementById("navChannelsBtn"),
+        saved: document.getElementById("navSavedBtn")
+      };
+      Object.entries(map).forEach(([key, el]) => {
+        if (!el) return;
+        if (key === activeView) {
+          el.className = el.className.replace(/surface-muted|brand-gradient text-white/g, "");
+          el.classList.add("brand-gradient", "text-white");
+        } else {
+          el.classList.remove("brand-gradient", "text-white");
+          el.classList.add("surface-muted");
+        }
+      });
+    }
+
+    function syncView() {
+      const homeView = document.getElementById("homeView");
+      const shortsView = document.getElementById("shortsView");
+      const channelsView = document.getElementById("channelsView");
+      const watchStage = document.getElementById("watchStage");
+      const mobileSearch = document.getElementById("mobileSearchWrap");
+
+      // Pause stage when entering shorts
+      if (activeView === "shorts" && isStagePlaying) {
+        document.getElementById("stageIframe").src = "";
+        isStagePlaying = false;
+        document.getElementById("stageIframe").classList.add("hidden");
+        document.getElementById("stagePlaceholder").classList.remove("hidden");
+      }
+
+      homeView.classList.toggle("hidden", activeView !== "home" && activeView !== "saved");
+      watchStage.classList.toggle("hidden", activeView === "saved");
+      shortsView.classList.toggle("hidden", activeView !== "shorts");
+      channelsView.classList.toggle("hidden", activeView !== "channels");
+      mobileSearch.classList.toggle("hidden", activeView === "shorts");
+
+      if (activeView === "home" || activeView === "saved") {
+        resetAndRenderGrid();
+      } else if (activeView === "shorts") {
+        initShortsFeed();
+      } else if (activeView === "channels") {
+        renderChannels();
+      }
+      syncNavState();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("light", isLightMode);
+      const icon = document.getElementById("themeIcon");
+      if (icon) icon.setAttribute("data-lucide", isLightMode ? "moon" : "sun");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function syncSearch(val) {
+      searchQuery = val;
+      document.getElementById("searchInputDesktop").value = val;
+      document.getElementById("searchInputMobile").value = val;
+      document.getElementById("clearSearchDesktop").classList.toggle("hidden", !val);
+      document.getElementById("clearSearchMobile").classList.toggle("hidden", !val);
+      if (activeView !== "home" && activeView !== "saved") {
+        activeView = "home";
+        syncView();
+      } else {
+        resetAndRenderGrid();
+      }
+    }
+
+    // Event bindings
+    document.getElementById("brandBtn").addEventListener("click", () => {
+      activeView = "home";
+      activeCreator = "Barchasi";
+      activeFormat = "all";
+      syncSearch("");
+      renderCreatorPills();
+      renderFormatPills();
+      syncView();
+    });
+    document.getElementById("navHomeBtn").addEventListener("click", () => { activeView = "home"; syncView(); });
+    document.getElementById("navShortsBtn").addEventListener("click", () => { activeView = "shorts"; syncView(); });
+    document.getElementById("navChannelsBtn").addEventListener("click", () => { activeView = "channels"; syncView(); });
+    document.getElementById("navSavedBtn").addEventListener("click", () => { activeView = "saved"; syncView(); });
+    document.getElementById("backHomeFromChannelsBtn").addEventListener("click", () => { activeView = "home"; syncView(); });
+    document.getElementById("openShortsFromStageBtn").addEventListener("click", () => { activeView = "shorts"; syncView(); });
+
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      isLightMode = !isLightMode;
+      saveStorage("vinehub_theme", isLightMode ? "light" : "dark");
+      applyTheme();
+    });
+
+    document.getElementById("stageStartBtn").addEventListener("click", () => loadIntoStage(currentVideoId, true));
+    document.getElementById("stagePlaceholder").addEventListener("click", () => loadIntoStage(currentVideoId, true));
+    document.getElementById("stageLikeBtn").addEventListener("click", (e) => toggleLike(currentVideoId, e.currentTarget));
+    document.getElementById("stageSaveBtn").addEventListener("click", () => toggleSave(currentVideoId));
+    document.getElementById("stageShareBtn").addEventListener("click", () => copyText(`https://www.youtube.com/watch?v=${currentVideoId}`));
+    document.getElementById("stageCreatorBtn").addEventListener("click", () => {
+      const v = getAllVideos().find(x => x.id === currentVideoId);
+      if (v) { activeCreator = v.creator; renderCreatorPills(); resetAndRenderGrid(); }
+    });
+    document.getElementById("stagePrevBtn").addEventListener("click", () => {
+      const pool = getFilteredVideos().length ? getFilteredVideos() : getAllVideos();
+      const idx = pool.findIndex(v => v.id === currentVideoId);
+      loadIntoStage(pool[(idx - 1 + pool.length) % pool.length].id, true);
+    });
+    document.getElementById("stageNextBtn").addEventListener("click", () => {
+      const pool = getFilteredVideos().length ? getFilteredVideos() : getAllVideos();
+      const idx = pool.findIndex(v => v.id === currentVideoId);
+      loadIntoStage(pool[(idx + 1) % pool.length].id, true);
+    });
+    document.getElementById("stageRandomBtn").addEventListener("click", () => {
+      const all = getAllVideos();
+      const pick = all[Math.floor(Math.random() * all.length)];
+      loadIntoStage(pick.id, true);
+    });
+
+    document.getElementById("shortsPrevBtn").addEventListener("click", () => scrollShortsBy(-1));
+    document.getElementById("shortsNextBtn").addEventListener("click", () => scrollShortsBy(1));
+
+    document.getElementById("searchInputDesktop").addEventListener("input", e => syncSearch(e.target.value));
+    document.getElementById("searchInputMobile").addEventListener("input", e => syncSearch(e.target.value));
+    document.getElementById("clearSearchDesktop").addEventListener("click", () => syncSearch(""));
+    document.getElementById("clearSearchMobile").addEventListener("click", () => syncSearch(""));
+    document.getElementById("sortSelect").addEventListener("change", e => { sortBy = e.target.value; resetAndRenderGrid(); });
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+      activeView = "home";
+      activeCreator = "Barchasi";
+      activeFormat = "all";
+      syncSearch("");
+      renderCreatorPills();
+      renderFormatPills();
+      syncView();
+    });
+    document.getElementById("loadMoreBtn").addEventListener("click", appendGridBatch);
+
+    // Infinite Scroll Observer for Main Grid
+    const gridScrollObserver = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && activeView === "home") {
+        appendGridBatch();
+      }
+    }, { rootMargin: "240px" });
+    gridScrollObserver.observe(document.getElementById("gridSentinel"));
+
+    // Keyboard navigation for Shorts
+    document.addEventListener("keydown", e => {
+      if (activeView === "shorts") {
+        if (e.key === "ArrowDown") { e.preventDefault(); scrollShortsBy(1); }
+        if (e.key === "ArrowUp") { e.preventDefault(); scrollShortsBy(-1); }
+      }
+      if (e.key === "Escape") closeAddModal();
+    });
+
+    // Add Video Modal
+    const addModal = document.getElementById("addVideoModal");
+    const closeAddModal = () => {
+      addModal.classList.add("hidden");
+      document.getElementById("addFormError").classList.add("hidden");
+      document.getElementById("addVideoForm").reset();
+    };
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      addModal.classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    });
+    document.getElementById("closeAddModalBtn").addEventListener("click", closeAddModal);
+    document.getElementById("cancelAddBtn").addEventListener("click", closeAddModal);
+    addModal.addEventListener("click", e => { if (e.target.id === "addVideoModal") closeAddModal(); });
+
+    document.getElementById("newVideoCreator").innerHTML = CREATORS.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.id)}</option>`).join("");
+    document.getElementById("addVideoForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const rawUrl = document.getElementById("newVideoUrl").value;
+      const title = document.getElementById("newVideoTitle").value.trim();
+      const creator = document.getElementById("newVideoCreator").value;
+      const type = document.getElementById("newVideoType").value;
+      const errBox = document.getElementById("addFormError");
+
+      const vidId = extractVideoId(rawUrl);
+      if (!vidId) {
+        errBox.textContent = "To'g'ri havola yoki 11 belgili video ID kiriting.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      if (getAllVideos().some(v => v.id === vidId)) {
+        errBox.textContent = "Bu video allaqachon ro'yxatda mavjud.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      customVideos.unshift({
+        id: vidId,
+        title,
+        creator,
+        duration: type === "short" ? 45 : 0,
+        isShort: type === "short",
+        featured: true
+      });
+      saveStorage("vinehub_custom_videos", customVideos);
+      closeAddModal();
+      activeView = type === "short" ? "shorts" : "home";
+      renderCreatorPills();
+      syncView();
+      loadIntoStage(vidId, true);
+      showToast("Yangi video qo'shildi!");
+    });
+
+    // Init
+    applyTheme();
+    document.getElementById("savedCountBadge").textContent = savedIds.size;
+    renderCreatorPills();
+    renderFormatPills();
+    loadIntoStage(currentVideoId, false);
+    syncView();
+  </script>
+</body>
+</html>

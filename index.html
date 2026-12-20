@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B10" />
+  <meta name="description" content="VineHub — O'zbekcha kulguli vaynlar, Shorts va katta videolar to'plami. Mittivine, Bobur Mansurov, TIKTOPUZ, Million, Bravo va Dizayn." />
+  <link rel="canonical" href="https://kirnarsa-source.github.io/vinehubuz/" />
+  <meta property="og:title" content="VineHub — Oʻzbekcha Vaynlar, Shorts va Kulguli Videolar" />
+  <meta property="og:description" content="Oʻzbekcha kulguli vaynlar, Shorts va katta videolar toʻplami." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kirnarsa-source.github.io/vinehubuz/" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>VineHub — Oʻzbekcha Vaynlar, Shorts va Kulguli Videolar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    :root {
+      --bg: #0B0B10;
+      --surface: #14141D;
+      --surface-2: #1C1C28;
+      --border: #282838;
+      --accent: #FF4D6D;
+      --accent-2: #FF8C42;
+      --text: #F4F4F8;
+      --muted: #9A9AB0;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .gradient-brand {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #FF4D6D, #FFA05C);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .shorts-snap {
+      scroll-snap-type: y mandatory;
+      overflow-y: auto;
+      height: calc(100dvh - 128px);
+    }
+    @media (min-width: 768px) {
+      .shorts-snap {
+        height: calc(100dvh - 96px);
+      }
+    }
+    .short-slide {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      height: 100%;
+    }
+    .card-hover {
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 77, 109, 0.45);
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .safe-pb {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .video-box-short {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+    }
+    .video-box-short iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop { animation: popIn 0.2s ease-out; }
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.35); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart { animation: heartPop 0.35s ease; }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B0B10] text-[#F4F4F8]">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-[#282838]/80 bg-[#0B0B10]/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4">
+      <!-- Brand -->
+      <button type="button" id="brandBtn" class="flex items-center gap-2.5 shrink-0 focus:outline-none">
+        <div class="gradient-brand flex h-9 w-9 items-center justify-center rounded-xl shadow-lg shadow-[#FF4D6D]/25">
+          <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72c0 .79.87 1.27 1.54.84l10.82-6.86a1 1 0 0 0 0-1.68L9.54 4.3A1 1 0 0 0 8 5.14z"/>
+          </svg>
+        </div>
+        <div class="text-left leading-none">
+          <span class="block text-lg font-extrabold tracking-tight text-white">Vine<span class="gradient-text">Hub</span></span>
+          <span class="block text-[10px] font-semibold uppercase tracking-widest text-[#9A9AB0]">Oʻzbek Vaynlari</span>
+        </div>
+      </button>
+
+      <!-- Desktop Search -->
+      <div class="relative hidden flex-1 max-w-md md:block">
+        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9AB0]"></i>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Mittivine, Bobur Mansurov, TIKTOPUZ, Million..."
+          class="w-full rounded-full border border-[#282838] bg-[#14141D] py-2 pl-10 pr-9 text-sm text-white placeholder-[#7C7C96] transition focus:border-[#FF4D6D] focus:outline-none"
+        />
+        <button type="button" id="clearSearchBtn" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#9A9AB0] hover:text-white" aria-label="Qidiruvni tozalash">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Asosiy menyu">
+        <button type="button" data-nav="home" class="nav-btn rounded-xl px-3.5 py-2 text-sm font-semibold transition">Bosh sahifa</button>
+        <button type="button" data-nav="shorts" class="nav-btn rounded-xl px-3.5 py-2 text-sm font-semibold transition">Shorts</button>
+        <button type="button" data-nav="videos" class="nav-btn rounded-xl px-3.5 py-2 text-sm font-semibold transition">Katta videolar</button>
+        <button type="button" data-nav="saved" class="nav-btn rounded-xl px-3.5 py-2 text-sm font-semibold transition">Saqlangan</button>
+        <button type="button" data-nav="play" class="nav-btn flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition">
+          <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+          Google Play
+        </button>
+      </nav>
+
+      <!-- Mobile search toggle -->
+      <button type="button" id="mobileSearchToggle" class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#282838] bg-[#14141D] text-white md:hidden" aria-label="Qidirish">
+        <i data-lucide="search" class="h-4 w-4"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Search Drawer -->
+    <div id="mobileSearchBar" class="hidden border-t border-[#282838] bg-[#0B0B10] px-4 py-2.5 md:hidden">
+      <div class="relative">
+        <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#9A9AB0]"></i>
+        <input
+          id="mobileSearchInput"
+          type="text"
+          placeholder="Vayn, bloger yoki jamoa qidirish..."
+          class="w-full rounded-full border border-[#282838] bg-[#14141D] py-2 pl-10 pr-4 text-sm text-white placeholder-[#7C7C96] focus:border-[#FF4D6D] focus:outline-none"
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="mx-auto max-w-7xl px-4 pb-24 pt-4 md:pb-12">
+
+    <!-- VIEW: HOME -->
+    <section id="view-home" class="view-section space-y-8">
+      <!-- Hero Feature -->
+      <div id="heroBanner" class="relative overflow-hidden rounded-3xl border border-[#282838] bg-[#14141D]"></div>
+
+      <!-- Category Chips -->
+      <div id="homeCategories" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <!-- Shorts Strip -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="gradient-brand flex h-8 w-8 items-center justify-center rounded-xl text-white">
+              <i data-lucide="zap" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h2 class="text-lg font-bold text-white sm:text-xl">Qisqa vaynlar (Shorts)</h2>
+              <p class="text-xs text-[#9A9AB0]">Instagram, TikTok va YouTube Shorts toʻplamlari</p>
+            </div>
+          </div>
+          <button type="button" id="openAllShortsBtn" class="flex items-center gap-1 rounded-full border border-[#282838] bg-[#14141D] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:border-[#FF4D6D]">
+            Cheksiz lenta
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+        <div id="homeShortsRow" class="no-scrollbar grid grid-flow-col auto-cols-[160px] gap-3 overflow-x-auto pb-2 sm:auto-cols-[185px]"></div>
+      </div>
+
+      <!-- Long Videos Grid with Infinite Scroll -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-sky-500/20 text-sky-400">
+              <i data-lucide="tv" class="h-4 w-4"></i>
+            </span>
+            <div>
+              <h2 class="text-lg font-bold text-white sm:text-xl">Katta videolar va toʻplamlar</h2>
+              <p class="text-xs text-[#9A9AB0]">Pastga aylantiring — yangi partiyalar cheksiz yuklanadi</p>
+            </div>
+          </div>
+          <span id="homeBatchBadge" class="rounded-full border border-[#282838] bg-[#14141D] px-3 py-1 text-xs font-medium text-[#9A9AB0]"></span>
+        </div>
+
+        <div id="homeLongGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+
+        <!-- Infinite Scroll Sentinel & Manual Button -->
+        <div id="homeScrollSentinel" class="flex flex-col items-center gap-3 py-4">
+          <button type="button" id="loadMoreHomeBtn" class="flex items-center gap-2 rounded-full border border-[#282838] bg-[#14141D] px-6 py-2.5 text-sm font-semibold text-white transition hover:border-[#FF4D6D] hover:bg-[#1C1C28]">
+            <i data-lucide="refresh-cw" class="h-4 w-4 text-[#FF4D6D]"></i>
+            Yana vaynlar yuklash
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: SHORTS (Vertical Infinite Player) -->
+    <section id="view-shorts" class="view-section hidden">
+      <div class="mx-auto flex max-w-lg flex-col items-center gap-3">
+        <div class="flex w-full items-center justify-between px-1">
+          <div class="flex items-center gap-2">
+            <span class="gradient-brand flex h-7 w-7 items-center justify-center rounded-lg text-white">
+              <i data-lucide="zap" class="h-4 w-4"></i>
+            </span>
+            <span class="text-sm font-bold text-white">Shorts • Cheksiz Lenta</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="shortPrevBtn" class="flex h-8 w-8 items-center justify-center rounded-full border border-[#282838] bg-[#14141D] text-white hover:border-[#FF4D6D]" aria-label="Oldingi video">
+              <i data-lucide="chevron-up" class="h-4 w-4"></i>
+            </button>
+            <span id="shortCounter" class="min-w-[54px] text-center text-xs font-semibold text-[#9A9AB0]">1 / 22</span>
+            <button type="button" id="shortNextBtn" class="flex h-8 w-8 items-center justify-center rounded-full border border-[#282838] bg-[#14141D] text-white hover:border-[#FF4D6D]" aria-label="Keyingi video">
+              <i data-lucide="chevron-down" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="shortsContainer" class="shorts-snap no-scrollbar w-full rounded-3xl border border-[#282838] bg-[#060609]"></div>
+        <p class="text-center text-[11px] text-[#7C7C96]">Pastga suring yoki klaviaturadan ↑ / ↓ tugmalarini bosing. Video tugagach yana cheksiz davom etadi.</p>
+      </div>
+    </section>
+
+    <!-- VIEW: LONG VIDEOS -->
+    <section id="view-videos" class="view-section hidden space-y-5">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white">Katta videolar katalogi</h1>
+          <p class="text-sm text-[#9A9AB0]">Mittivine, Bobur Mansurov, Million, Bravo, Dizayn va barcha Instagram/TikTok toʻplamlari</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-medium text-[#9A9AB0]">Saralash:</label>
+          <select id="sortSelect" class="rounded-xl border border-[#282838] bg-[#14141D] px-3 py-2 text-xs font-semibold text-white focus:border-[#FF4D6D] focus:outline-none">
+            <option value="featured">Tavsiya etilgan</option>
+            <option value="shortest">Eng qisqasi avval</option>
+            <option value="longest">Eng uzuni avval</option>
+            <option value="liked">Eng koʻp layk</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="videosCategories" class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1"></div>
+      <div id="videosGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+
+    <!-- VIEW: SAVED & LIKED -->
+    <section id="view-saved" class="view-section hidden space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold text-white">Shaxsiy toʻplam</h1>
+          <p class="text-sm text-[#9A9AB0]">Saqlangan va yoqtirilgan vaynlar shu qurilmada saqlanadi</p>
+        </div>
+        <div class="flex rounded-xl border border-[#282838] bg-[#14141D] p-1">
+          <button type="button" data-saved-tab="bookmarked" class="saved-tab-btn rounded-lg px-4 py-1.5 text-xs font-semibold transition">Saqlangan (<span id="savedCountLabel">0</span>)</button>
+          <button type="button" data-saved-tab="liked" class="saved-tab-btn rounded-lg px-4 py-1.5 text-xs font-semibold transition">Yoqtirilgan (<span id="likedCountLabel">0</span>)</button>
+        </div>
+      </div>
+      <div id="savedGrid" class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"></div>
+    </section>
+
+    <!-- VIEW: GOOGLE PLAY READINESS -->
+    <section id="view-play" class="view-section hidden space-y-6">
+      <div class="rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/40 via-[#14141D] to-[#14141D] p-6 sm:p-8">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="space-y-2 max-w-2xl">
+            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-bold text-emerald-400">
+              <i data-lucide="shield-check" class="h-3.5 w-3.5"></i>
+              Google Play & TWA Standartlari
+            </span>
+            <h1 class="text-2xl font-extrabold text-white sm:text-3xl">VineHub Google Play’ga tayyor arxitekturasi</h1>
+            <p class="text-sm leading-relaxed text-[#B4B4C8]">
+              Sayt mobil-first PWA koʻrinishida qurilgan boʻlib, <strong>Trusted Web Activity (TWA / Bubblewrap)</strong> orqali Android ilova (AAB) sifatida Google Play’ga joylashtirilishi mumkin. Videolar ruxsatsiz koʻchirilmaydi — faqat <strong>rasmiy YouTube Embed</strong> orqali muallif koʻrsatilgan holda oʻynatiladi.
+            </p>
+          </div>
+          <div class="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col">
+            <button type="button" id="downloadManifestBtn" class="gradient-brand flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#FF4D6D]/20 transition hover:opacity-95">
+              <i data-lucide="download" class="h-4 w-4"></i>
+              manifest.json yuklash
+            </button>
+            <button type="button" id="copyManifestBtn" class="flex items-center justify-center gap-2 rounded-xl border border-[#282838] bg-[#1C1C28] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#FF4D6D]">
+              <i data-lucide="copy" class="h-4 w-4"></i>
+              Manifest nusxalash
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
+        <!-- Checklist -->
+        <div class="rounded-2xl border border-[#282838] bg-[#14141D] p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="check-square" class="h-5 w-5 text-[#FF4D6D]"></i>
+              Google Play’ga chiqarish roʻyxati
+            </h2>
+            <span id="checklistProgress" class="rounded-full bg-[#1C1C28] px-2.5 py-1 text-xs font-bold text-emerald-400">0/6</span>
+          </div>
+          <div id="playChecklist" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Compliance Policy Tabs -->
+        <div class="rounded-2xl border border-[#282838] bg-[#14141D] p-5 space-y-4">
+          <div class="flex gap-1 rounded-xl border border-[#282838] bg-[#0B0B10] p-1">
+            <button type="button" data-policy="privacy" class="policy-tab-btn flex-1 rounded-lg py-1.5 text-xs font-semibold transition">Maxfiylik siyosati</button>
+            <button type="button" data-policy="dmca" class="policy-tab-btn flex-1 rounded-lg py-1.5 text-xs font-semibold transition">Mualliflik huquqi</button>
+            <button type="button" data-policy="twa" class="policy-tab-btn flex-1 rounded-lg py-1.5 text-xs font-semibold transition">TWA buyrugʻi</button>
+          </div>
+          <div id="policyContent" class="text-sm leading-relaxed text-[#C6C6D8] space-y-3"></div>
+        </div>
+      </div>
+
+      <!-- Submitted Reports Log -->
+      <div class="rounded-2xl border border-[#282838] bg-[#14141D] p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-bold text-white flex items-center gap-2">
+            <i data-lucide="flag" class="h-4 w-4 text-amber-400"></i>
+            Yuborilgan shikoyatlar (UGC Moderatsiya jurnali)
+          </h2>
+          <span id="reportsCount" class="text-xs font-semibold text-[#9A9AB0]">0 ta</span>
+        </div>
+        <div id="reportsList" class="text-xs text-[#9A9AB0]">Hozircha shikoyat yuborilmagan. Har bir videoda "Shikoyat" tugmasi mavjud.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="safe-pb fixed bottom-0 left-0 right-0 z-40 border-t border-[#282838] bg-[#0B0B10]/95 backdrop-blur-xl md:hidden" aria-label="Mobil navigatsiya">
+    <div class="grid grid-cols-5 px-1 pt-1.5">
+      <button type="button" data-nav="home" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold">
+        <i data-lucide="home" class="h-5 w-5"></i>
+        <span>Asosiy</span>
+      </button>
+      <button type="button" data-nav="shorts" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold">
+        <i data-lucide="zap" class="h-5 w-5"></i>
+        <span>Shorts</span>
+      </button>
+      <button type="button" data-nav="videos" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold">
+        <i data-lucide="play-square" class="h-5 w-5"></i>
+        <span>Videolar</span>
+      </button>
+      <button type="button" data-nav="saved" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold">
+        <i data-lucide="bookmark" class="h-5 w-5"></i>
+        <span>Saqlangan</span>
+      </button>
+      <button type="button" data-nav="play" class="mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold">
+        <i data-lucide="shield-check" class="h-5 w-5"></i>
+        <span>Play</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- VIDEO PLAYER MODAL -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 backdrop-blur-sm sm:p-6" role="dialog" aria-modal="true" aria-label="Video pleer">
+    <div class="animate-pop relative flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-[#282838] bg-[#111119] lg:flex-row">
+      <button type="button" id="closeVideoModal" class="absolute right-3 top-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/70 text-white backdrop-blur transition hover:bg-[#FF4D6D]" aria-label="Yopish">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <!-- Left: Player & Meta -->
+      <div class="flex-1 overflow-y-auto no-scrollbar">
+        <div class="p-3 pb-0 sm:p-4 sm:pb-0">
+          <div class="video-box">
+            <iframe
+              id="modalIframe"
+              title="YouTube video"
+              src="about:blank"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <p class="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#9A9AB0]">
+            <span>Agar 152 xatosi chiqsa, oʻngdagi <strong>YouTube’da</strong> tugmasidan oching (baʼzi kanallar embedni cheklaydi).</span>
+          </p>
+        </div>
+        <div class="space-y-4 p-4 sm:p-5">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="modalBadge" class="rounded-md bg-[#FF4D6D]/15 px-2.5 py-0.5 text-[11px] font-bold text-[#FF4D6D]"></span>
+              <span id="modalDuration" class="rounded-md bg-[#1C1C28] px-2.5 py-0.5 text-[11px] font-semibold text-[#C6C6D8]"></span>
+            </div>
+            <h2 id="modalTitle" class="text-lg font-bold leading-snug text-white sm:text-xl"></h2>
+            <p id="modalChannel" class="text-sm font-medium text-[#9A9AB0]"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="modalLikeBtn" class="flex items-center gap-1.5 rounded-full border border-[#282838] bg-[#1C1C28] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#FF4D6D]">
+              <i data-lucide="heart" class="h-4 w-4"></i>
+              <span id="modalLikeText">Yoqtirish</span>
+            </button>
+            <button type="button" id="modalSaveBtn" class="flex items-center gap-1.5 rounded-full border border-[#282838] bg-[#1C1C28] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#FF4D6D]">
+              <i data-lucide="bookmark" class="h-4 w-4"></i>
+              <span id="modalSaveText">Saqlash</span>
+            </button>
+            <button type="button" id="modalShareBtn" class="flex items-center gap-1.5 rounded-full border border-[#282838] bg-[#1C1C28] px-4 py-2 text-xs font-semibold text-white transition hover:border-[#FF4D6D]">
+              <i data-lucide="share-2" class="h-4 w-4"></i>
+              Ulashish
+            </button>
+            <a id="modalYoutubeLink" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 rounded-full border border-[#282838] bg-[#1C1C28] px-4 py-2 text-xs font-semibold text-white transition hover:border-red-500">
+              <i data-lucide="external-link" class="h-4 w-4 text-red-400"></i>
+              YouTube’da
+            </a>
+            <button type="button" id="modalReportBtn" class="flex items-center gap-1.5 rounded-full border border-[#282838] bg-[#1C1C28] px-4 py-2 text-xs font-semibold text-amber-300 transition hover:border-amber-400">
+              <i data-lucide="flag" class="h-4 w-4"></i>
+              Shikoyat
+            </button>
+          </div>
+
+          <!-- Comments -->
+          <div class="space-y-3 border-t border-[#282838] pt-4">
+            <h3 class="text-sm font-bold text-white">Izohlar (<span id="modalCommentCount">0</span>)</h3>
+            <form id="modalCommentForm" class="flex gap-2">
+              <input
+                id="modalCommentInput"
+                type="text"
+                maxlength="240"
+                placeholder="Fikringizni yozing..."
+                class="flex-1 rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2 text-sm text-white placeholder-[#7C7C96] focus:border-[#FF4D6D] focus:outline-none"
+              />
+              <button type="submit" class="gradient-brand shrink-0 rounded-xl px-4 py-2 text-xs font-bold text-white">Yuborish</button>
+            </form>
+            <div id="modalCommentsList" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Up Next -->
+      <aside class="w-full border-t border-[#282838] bg-[#0E0E15] p-4 lg:w-80 lg:overflow-y-auto lg:border-l lg:border-t-0 no-scrollbar">
+        <h3 class="mb-3 text-sm font-bold text-white">Navbatdagi videolar</h3>
+        <div id="modalUpNext" class="space-y-2.5"></div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SHORTS COMMENT DRAWER -->
+  <div id="commentDrawer" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/70 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-label="Izohlar">
+    <div class="animate-pop w-full max-w-md rounded-t-3xl border border-[#282838] bg-[#14141D] p-5 sm:rounded-3xl">
+      <div class="mb-3 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Izohlar (<span id="drawerCommentCount">0</span>)</h3>
+        <button type="button" id="closeCommentDrawer" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#1C1C28] text-white hover:bg-[#FF4D6D]" aria-label="Yopish">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <div id="drawerCommentsList" class="mb-3 max-h-64 space-y-2 overflow-y-auto pr-1"></div>
+      <form id="drawerCommentForm" class="flex gap-2">
+        <input
+          id="drawerCommentInput"
+          type="text"
+          maxlength="240"
+          placeholder="Kulgi qoldiring..."
+          class="flex-1 rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2 text-sm text-white placeholder-[#7C7C96] focus:border-[#FF4D6D] focus:outline-none"
+        />
+        <button type="submit" class="gradient-brand shrink-0 rounded-xl px-4 py-2 text-xs font-bold text-white">Joylashtirish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- REPORT MODAL (Google Play UGC Compliance) -->
+  <div id="reportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Shikoyat qilish">
+    <div class="animate-pop w-full max-w-md rounded-3xl border border-[#282838] bg-[#14141D] p-6 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-white">Video boʻyicha shikoyat</h3>
+          <p id="reportVideoTitle" class="mt-0.5 text-xs text-[#9A9AB0] line-clamp-2"></p>
+        </div>
+        <button type="button" id="closeReportModal" class="flex h-8 w-8 items-center justify-center rounded-full bg-[#1C1C28] text-white hover:bg-[#FF4D6D]" aria-label="Yopish">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+      <form id="reportForm" class="space-y-3">
+        <div class="space-y-2 text-sm">
+          <label class="flex items-center gap-2.5 rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2.5 cursor-pointer">
+            <input type="radio" name="reportReason" value="Mualliflik huquqi (DMCA)" checked class="accent-[#FF4D6D]" />
+            <span>Mualliflik huquqi buzilishi (DMCA)</span>
+          </label>
+          <label class="flex items-center gap-2.5 rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2.5 cursor-pointer">
+            <input type="radio" name="reportReason" value="Nomunosib kontent" class="accent-[#FF4D6D]" />
+            <span>Nomunosib yoki zararli kontent</span>
+          </label>
+          <label class="flex items-center gap-2.5 rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2.5 cursor-pointer">
+            <input type="radio" name="reportReason" value="Video ochilmayapti" class="accent-[#FF4D6D]" />
+            <span>Video ishlamayapti / oʻchirilgan</span>
+          </label>
+        </div>
+        <textarea
+          id="reportNote"
+          rows="2"
+          placeholder="Qoʻshimcha izoh (ixtiyoriy)..."
+          class="w-full rounded-xl border border-[#282838] bg-[#1C1C28] px-3.5 py-2 text-sm text-white placeholder-[#7C7C96] focus:border-[#FF4D6D] focus:outline-none"
+        ></textarea>
+        <button type="submit" class="w-full rounded-xl bg-amber-500 py-2.5 text-sm font-bold text-black transition hover:bg-amber-400">Shikoyatni yuborish</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-[60] hidden -translate-x-1/2 rounded-full border border-[#282838] bg-[#1C1C28]/95 px-5 py-2.5 text-xs font-semibold text-white shadow-2xl md:bottom-6"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // VERIFIED UZBEK VINES & COMEDY VIDEOS (From YouTube Search)
+      // ============================================================
+      const CATEGORIES = [
+        { id: 'all', label: 'Barchasi' },
+        { id: 'mittivine', label: 'Mittivine' },
+        { id: 'tiktopuz', label: 'TIKTOPUZ' },
+        { id: 'bobur', label: 'Bobur Mansurov' },
+        { id: 'instagram_tiktok', label: 'Instagram & TikTok' },
+        { id: 'million_bravo', label: 'Million & Bravo' },
+        { id: 'dizayn', label: 'Dizayn' },
+        { id: 'shahlo_zebo', label: 'Shahlo & Zebo' },
+        { id: 'vaynlar', label: 'Top Vaynlar' }
+      ];
+
+      const VIDEOS = [
+        // SHORTS (<= 90s)
+        { id: 'BvQ_Ce_n8nE', title: "Bugun kayfiyatni ko‘taramiz 😂🔥 #vaynlar #uzbekcha", channel: 'Viner_777k', durationSec: 32, durationLabel: '0:32', format: 'short', source: 'YouTube Shorts', tags: ['vaynlar'] },
+        { id: 'jwY2wpOHkBI', title: "Adashib ketdim! 🤣 O'zbekcha prikollar", channel: 'TIKTOPUZ Shorts', durationSec: 14, durationLabel: '0:14', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: '3dEwlIXQ-EE', title: "Hamma tushundiyov 😅 O'zbekcha prikollar", channel: 'TIKTOPUZ Shorts', durationSec: 9, durationLabel: '0:09', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: 'SzdSGcKlVRE', title: "Zebo Rahimova — Kelinlar Dam Olish Kunida Nimalar Qilishadi?", channel: 'Fintech Insights uz', durationSec: 29, durationLabel: '0:29', format: 'short', source: 'Reels / Shorts', tags: ['shahlo_zebo', 'instagram_tiktok'] },
+        { id: '3TvwPm5M4Gg', title: "Qishloqdagi shaharlik kelin... Zebo Rahimova & UmidViness", channel: 'TIKTOPUZ Shorts', durationSec: 58, durationLabel: '0:58', format: 'short', source: 'Instagram & TikTok', tags: ['shahlo_zebo', 'tiktopuz', 'instagram_tiktok'] },
+        { id: 'wSMetLtwH5k', title: "Mittivine | Kim xiyonat qildi shunda? 🤣🤣", channel: 'Mittivine', durationSec: 79, durationLabel: '1:19', format: 'short', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'STNTwiaVmzE', title: "Yigitlar uylanishni shunaqa tasavvur qilishadimi? 😅", channel: 'TIKTOPUZ Shorts', durationSec: 19, durationLabel: '0:19', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: 'eTDWT_W2xuw', title: "O'qituvchilarni dardi 😂 O'zbekcha prikollar", channel: 'TIKTOPUZ Shorts', durationSec: 14, durationLabel: '0:14', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: 'xjAzuK1kSoI', title: "Vineslar! Vaynlar Toʻplami 😂 Bobur Mansurov", channel: 'KULGILI_VAYNLAR011', durationSec: 13, durationLabel: '0:13', format: 'short', source: 'YouTube Shorts', tags: ['bobur', 'vaynlar'] },
+        { id: 'tKResQJH2Mo', title: "Anjanli bola | Sara vinelar | kulguli videolar 🤣😂", channel: 'Uzvines', durationSec: 9, durationLabel: '0:09', format: 'short', source: 'YouTube Shorts', tags: ['vaynlar'] },
+        { id: '55GhEgM4N1E', title: "Bugun kayfiyatni koʻtaramiz #hazil #prikol", channel: 'Viner_777k', durationSec: 31, durationLabel: '0:31', format: 'short', source: 'YouTube Shorts', tags: ['vaynlar'] },
+        { id: 'XAyIcqv5tXg', title: "Kayfiyatni koʻtaramiz #uzbekyoutube #kulgi", channel: 'Viner_777k', durationSec: 31, durationLabel: '0:31', format: 'short', source: 'YouTube Shorts', tags: ['vaynlar'] },
+        { id: 'k95cOv5Lm6M', title: "Инста звездала 😄🤣 #uzbek #prikol #tiktok #instagram", channel: 'insta_zvezdallaku', durationSec: 13, durationLabel: '0:13', format: 'short', source: 'Instagram & TikTok', tags: ['instagram_tiktok'] },
+        { id: '_i_ZpuYA4PY', title: "Hammasi siz uchun dadajonisi 🤣 O'zbekcha prikollar", channel: 'TIKTOPUZ Shorts', durationSec: 28, durationLabel: '0:28', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: 'qBJHICjgGAc', title: "Namyokni tushunmaydigan er! 🤣 o‘zbekcha prikollar", channel: 'TIKTOPUZ Shorts', durationSec: 21, durationLabel: '0:21', format: 'short', source: 'Instagram & TikTok', tags: ['tiktopuz', 'instagram_tiktok'] },
+        { id: 't0MaeCJvoFc', title: "Paddeshka qivorilar #shorts #prikol #tiktok", channel: 'ASAL QIZ', durationSec: 12, durationLabel: '0:12', format: 'short', source: 'Instagram & TikTok', tags: ['instagram_tiktok'] },
+        { id: 'F4VNgpYl2FQ', title: "🤣 Joningdan 🤣 #comedy #kulgu #tiktok #instagram", channel: 'Umidjon Rahmonov', durationSec: 22, durationLabel: '0:22', format: 'short', source: 'Instagram & TikTok', tags: ['instagram_tiktok'] },
+        { id: 'd8Y5M3NwL4A', title: "Uzbekcha trend.. 😂 #salikh_prod #reels", channel: 'Salikh Prod', durationSec: 17, durationLabel: '0:17', format: 'short', source: 'Instagram Reels', tags: ['instagram_tiktok', 'vaynlar'] },
+        { id: 'LcwbonwTDQk', title: "Чингиз нима деди 😂😂 #chingiz", channel: 'Chingiz 12', durationSec: 8, durationLabel: '0:08', format: 'short', source: 'YouTube Shorts', tags: ['vaynlar'] },
+        { id: 'MHk_htUpOsc', title: "Shahlo Alijonova toʻyidan keyin 🥲🥰", channel: 'Shahlo Alijonova', durationSec: 60, durationLabel: '1:00', format: 'short', source: 'YouTube Shorts', tags: ['shahlo_zebo'] },
+        { id: 'JRA9FCRhfd4', title: "Shahlo Alijonova — yangi sahna", channel: "G'ayrat Production", durationSec: 54, durationLabel: '0:54', format: 'short', source: 'YouTube Shorts', tags: ['shahlo_zebo'] },
+        { id: 'dkIEy4pb1uQ', title: "Senur 😍 Shoxruz Ruziboyev & Shahlo Alijonova", channel: 'Shahlo Alijonova', durationSec: 64, durationLabel: '1:04', format: 'short', source: 'YouTube Shorts', tags: ['shahlo_zebo'] },
+
+        // KATTA VIDEOLAR (> 90s)
+        { id: 'MrVhW2Z8f20', title: "Mittivine | 1 mln $ yoki sevgi? 💔", channel: 'Mittivine', durationSec: 841, durationLabel: '14:01', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'ApvX1huhlSI', title: "Dabdaba | Mittivine jamoasidan qisqa metrajli film 2026", channel: 'Mittivine', durationSec: 789, durationLabel: '13:09', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'S0Q3WIlJTSI', title: "Silar nima ogansila 🤣 | Mittivine", channel: 'Mittivine', durationSec: 185, durationLabel: '3:05', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'OJXnaG7u4Fw', title: "😂 YANGI VINELAR TO‘PLAMI 🔥 | Bobur Mansurov | Vine Plus", channel: 'VINE PLUS UZ', durationSec: 1690, durationLabel: '28:10', format: 'long', source: 'YouTube', tags: ['bobur', 'vaynlar'] },
+        { id: '_IlwkQnoEIE', title: "Kulgili Videolar To’plami-2026 🔥😂 | Vinelar Toplami", channel: 'By Hojiakbar', durationSec: 622, durationLabel: '10:22', format: 'long', source: 'YouTube', tags: ['vaynlar', 'instagram_tiktok'] },
+        { id: 'KyX6HV5PLJw', title: "🔥 YANGI VAYNLAR TO'PLAMI 2026 😂 | Eng Kulgili Videolar!", channel: 'VINES', durationSec: 561, durationLabel: '9:21', format: 'long', source: 'Instagram & TikTok', tags: ['instagram_tiktok', 'vaynlar'] },
+        { id: 'OZrfienYCqM', title: "QVZ 2023 | Million jamoasi — Zakovat o'yini (parodiya)", channel: 'YangiKulgu Official', durationSec: 843, durationLabel: '14:03', format: 'long', source: 'YouTube', tags: ['million_bravo'] },
+        { id: 'EJeTjxqv56Q', title: "Dizayn jamoasi — Qirol yeb qo'ydi", channel: 'Dizayn Jamoasi', durationSec: 1523, durationLabel: '25:23', format: 'long', source: 'YouTube', tags: ['dizayn'] },
+        { id: 'XNxtIOQKRdk', title: "Do’stlarim qadrimga yetmaydi 🥲 | Mittivine", channel: 'Mittivine', durationSec: 182, durationLabel: '3:02', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'r7C579P3LCM', title: "Mittivine | Sinfdoshlar bilan SUMALAK", channel: 'Mittivine', durationSec: 471, durationLabel: '7:51', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: '70CDb2Ma004', title: "Xotinim ushlab oldi 🤦🥲 | Mittivine", channel: 'Mittivine', durationSec: 183, durationLabel: '3:03', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: '_nvZxYhx2CQ', title: "Hisob kitobli Oila ayrilmas 🙌😅 | Mittivine", channel: 'Mittivine', durationSec: 182, durationLabel: '3:02', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: 'tgDFp9J1vFE', title: "Bizada bo’lgan holat 😅 | Mittivine", channel: 'Mittivine', durationSec: 182, durationLabel: '3:02', format: 'long', source: 'YouTube', tags: ['mittivine'] },
+        { id: '93ca1nKh5cQ', title: "😂 BLOGER | O’zbekcha Vine | Bobur Mansurov", channel: 'VINE HUB UZ', durationSec: 2641, durationLabel: '44:01', format: 'long', source: 'YouTube', tags: ['bobur'] },
+        { id: '8I8fz61HU8I', title: "BOBUR MANSUROVNING ENG ZO‘R VINELARI 🤣", channel: 'VINE HUB UZ', durationSec: 2322, durationLabel: '38:42', format: 'long', source: 'YouTube', tags: ['bobur'] },
+        { id: '4GuadI0_bNU', title: "Vineslar! VAYNLAR TOʻPLAMI 2024 😂 Bobur Mansurov, Qodir Tolipov", channel: 'Vines US', durationSec: 512, durationLabel: '8:32', format: 'long', source: 'YouTube', tags: ['bobur', 'vaynlar'] },
+        { id: 'iA78agyzrC8', title: "Kulguli videolar bizda 😂 | Yangi vaynlar (Akbarshoh Tojiddinov)", channel: 'Javohir Shorts', durationSec: 428, durationLabel: '7:08', format: 'long', source: 'YouTube', tags: ['vaynlar'] },
+        { id: 'coahf5UXoV8', title: "Yangi vaynlar #54 (qisqacha va zo’rlari 👌🤣)", channel: 'Хусан Махсудов', durationSec: 284, durationLabel: '4:44', format: 'long', source: 'YouTube', tags: ['vaynlar'] },
+        { id: 'mf_dzeDjvQE', title: "Shahlo Alijanova yangi vayn", channel: 'Top VAYNLAR', durationSec: 129, durationLabel: '2:09', format: 'long', source: 'Instagram & TikTok', tags: ['shahlo_zebo', 'instagram_tiktok'] },
+        { id: 'p_-lygsv-6o', title: "🔥 YANGI VINESLAR TO'PLAMI | Qiziqarli videolar!", channel: 'UZ VINES', durationSec: 521, durationLabel: '8:41', format: 'long', source: 'Instagram & TikTok', tags: ['vaynlar', 'instagram_tiktok'] },
+        { id: 'OAJ38ArJCyY', title: "Yangi Super Vaynlar 🤣", channel: 'UCHSAVDOI', durationSec: 852, durationLabel: '14:12', format: 'long', source: 'YouTube', tags: ['vaynlar'] },
+        { id: 'x2kV4elquyY', title: "Yangi vaynlar to'plami (Kulgu kafolatlangan) | BekVines", channel: 'Bek Vines', durationSec: 137, durationLabel: '2:17', format: 'long', source: 'YouTube', tags: ['vaynlar'] },
+        { id: 'EdDnvZTeqcU', title: "Bog'chasiz bir kun 🤣🤣🤣 #abboskenja", channel: 'Abbos Kenja', durationSec: 347, durationLabel: '5:47', format: 'long', source: 'YouTube', tags: ['vaynlar'] },
+        { id: 'qZyR5BQOyTw', title: "KULGULEE VAYNLAR TO'PLAMI 2026 #5", channel: 'KULGULEE', durationSec: 508, durationLabel: '8:28', format: 'long', source: 'Instagram & TikTok', tags: ['instagram_tiktok'] },
+        { id: 'ftovC7Wjr-s', title: "Instagram Vinelar To'plami | Instagram TikTok Vaynlar", channel: 'ПОКЕР КАРОЛ', durationSec: 665, durationLabel: '11:05', format: 'long', source: 'Instagram & TikTok', tags: ['instagram_tiktok'] },
+        { id: 'mqntI5zS_90', title: "Million jamoasi — Folbinga murojat", channel: 'YangiKulgu Official', durationSec: 842, durationLabel: '14:02', format: 'long', source: 'YouTube', tags: ['million_bravo'] },
+        { id: 'a-OqO6r9MGQ', title: "Million jamoasi — Kulgu to'plamlari (29-qism)", channel: 'Million Jamoasi ™', durationSec: 4312, durationLabel: '1:11:52', format: 'long', source: 'YouTube', tags: ['million_bravo'] },
+        { id: 'gXFGcAMLZtc', title: "Bravo jamoasi — Kulgu to'plamlari (12-qism)", channel: 'Bravo jamoasi', durationSec: 4270, durationLabel: '1:11:10', format: 'long', source: 'YouTube', tags: ['million_bravo'] },
+        { id: '97qXVvMoLoc', title: "Dizayn jamoasi — Kesak topdi qishlog'i", channel: 'Dizayn Jamoasi', durationSec: 1801, durationLabel: '30:01', format: 'long', source: 'YouTube', tags: ['dizayn'] },
+        { id: 'wKfQbbCbtB0', title: "Bravo jamoasi — Tarmoqdagi trendlar", channel: 'Bravo jamoasi', durationSec: 1036, durationLabel: '17:16', format: 'long', source: 'YouTube', tags: ['million_bravo'] }
+      ];
+
+      const PLAY_CHECKLIST = [
+        { id: 'https', label: 'HTTPS domen bilan hosting (Vercel, Netlify yoki Cloudflare Pages)' },
+        { id: 'manifest', label: 'manifest.json va 512×512 PNG ilova ikonkasini joylash' },
+        { id: 'assetlinks', label: '.well-known/assetlinks.json faylini SHA-256 bilan ulash' },
+        { id: 'privacy', label: 'Ochiq Maxfiylik siyosati (Privacy Policy) havolasini qoʻshish' },
+        { id: 'rating', label: 'Google Play Console Content Rating anketasini toʻldirish (12+ tavsiya)' },
+        { id: 'aab', label: 'Bubblewrap orqali imzolangan .AAB faylni yuklab sinovdan oʻtkazish' }
+      ];
+
+      const PWA_MANIFEST = {
+        name: 'VineHub — Oʻzbekcha Vaynlar',
+        short_name: 'VineHub',
+        description: "Eng sara oʻzbekcha vaynlar, Shorts va katta kulguli videolar.",
+        start_url: '/?source=pwa',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#0B0B10',
+        theme_color: '#FF4D6D',
+        lang: 'uz',
+        icons: [
+          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+
+      // ============================================================
+      // SAFE STORAGE
+      // ============================================================
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      const state = {
+        view: 'home',
+        category: 'all',
+        search: '',
+        sortBy: 'featured',
+        savedTab: 'bookmarked',
+        policyTab: 'privacy',
+        homeVisibleCount: 8,
+        homeCycleBatch: 1,
+        activeModalId: null,
+        activeDrawerId: null,
+        activeReportId: null,
+        playingShortId: null,
+        shortIndex: 0,
+        likes: loadJSON('vinehub_likes', {}),
+        saved: loadJSON('vinehub_saved', []),
+        comments: loadJSON('vinehub_comments', {}),
+        reports: loadJSON('vinehub_reports', []),
+        playChecks: loadJSON('vinehub_play_checks', { https: true, privacy: true })
+      };
+
+      // ============================================================
+      // HELPERS
+      // ============================================================
+      function thumbUrl(id, quality) {
+        return 'https://i.ytimg.com/vi/' + id + '/' + (quality || 'hqdefault') + '.jpg';
+      }
+      function escapeHTML(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2400);
+      }
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => showToast(successMsg),
+            () => fallbackCopy(text, successMsg)
+          );
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (e) {
+          showToast('Nusxalab boʻlmadi');
+        }
+        document.body.removeChild(ta);
+      }
+      function getVideoById(id) {
+        return VIDEOS.find(v => v.id === id) || null;
+      }
+      function matchesFilter(v) {
+        if (state.category !== 'all' && !v.tags.includes(state.category)) return false;
+        if (state.search) {
+          const q = state.search.toLowerCase();
+          return (
+            v.title.toLowerCase().includes(q) ||
+            v.channel.toLowerCase().includes(q) ||
+            v.source.toLowerCase().includes(q)
+          );
+        }
+        return true;
+      }
+      function getFilteredShorts() {
+        const list = VIDEOS.filter(v => v.format === 'short' && matchesFilter(v));
+        return list.length ? list : VIDEOS.filter(v => v.format === 'short');
+      }
+      function getFilteredLong() {
+        let list = VIDEOS.filter(v => v.format === 'long' && matchesFilter(v));
+        if (state.sortBy === 'shortest') list = list.slice().sort((a, b) => a.durationSec - b.durationSec);
+        if (state.sortBy === 'longest') list = list.slice().sort((a, b) => b.durationSec - a.durationSec);
+        if (state.sortBy === 'liked') list = list.slice().sort((a, b) => (state.likes[b.id] ? 1 : 0) - (state.likes[a.id] ? 1 : 0));
+        return list;
+      }
+      function refreshIcons() {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+
+      // ============================================================
+      // ACTIONS
+      // ============================================================
+      function toggleLike(id) {
+        state.likes[id] = !state.likes[id];
+        saveJSON('vinehub_likes', state.likes);
+        showToast(state.likes[id] ? '❤️ Yoqtirildi' : 'Layk olib tashlandi');
+        syncCountsAndActiveViews();
+      }
+      function toggleSave(id) {
+        const idx = state.saved.indexOf(id);
+        if (idx >= 0) {
+          state.saved.splice(idx, 1);
+          showToast('Saqlanganlardan olib tashlandi');
+        } else {
+          state.saved.unshift(id);
+          showToast('🔖 Saqlanganlarga qoʻshildi');
+        }
+        saveJSON('vinehub_saved', state.saved);
+        syncCountsAndActiveViews();
+      }
+      function shareVideo(id) {
+        const v = getVideoById(id);
+        if (!v) return;
+        const url = 'https://www.youtube.com/watch?v=' + v.id;
+        copyText(url, 'Havola nusxalandi!');
+      }
+      function addComment(videoId, text) {
+        const clean = text.trim();
+        if (!clean) return;
+        if (!state.comments[videoId]) state.comments[videoId] = [];
+        state.comments[videoId].unshift({
+          id: Date.now(),
+          author: 'Siz',
+          text: clean,
+          time: 'hozirgina'
+        });
+        saveJSON('vinehub_comments', state.comments);
+        showToast('Izoh qoʻshildi');
+      }
+      function syncCountsAndActiveViews() {
+        document.getElementById('savedCountLabel').textContent = state.saved.length;
+        const likedCount = Object.values(state.likes).filter(Boolean).length;
+        document.getElementById('likedCountLabel').textContent = likedCount;
+
+        if (state.activeModalId) updateModalActionButtons(state.activeModalId);
+        if (state.view === 'home') renderHomeLongGrid();
+        if (state.view === 'videos') renderVideosGrid();
+        if (state.view === 'saved') renderSavedGrid();
+        if (state.view === 'shorts') updateShortsActionStates();
+      }
+
+      // ============================================================
+      // NAVIGATION
+      // ============================================================
+      function switchView(name) {
+        state.view = name;
+        document.querySelectorAll('.view-section').forEach(sec => {
+          sec.classList.toggle('hidden', sec.id !== 'view-' + name);
+        });
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === name;
+          btn.className = 'nav-btn rounded-xl px-3.5 py-2 text-sm font-semibold transition ' +
+            (btn.dataset.nav === 'play' ? 'flex items-center gap-1.5 ' : '') +
+            (active ? 'bg-[#1C1C28] text-white border border-[#282838]' : 'text-[#9A9AB0] hover:text-white');
+        });
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+          const active = btn.dataset.nav === name;
+          btn.className = 'mobile-nav-btn flex flex-col items-center gap-0.5 py-1 text-[10px] font-semibold transition ' +
+            (active ? 'text-[#FF4D6D]' : 'text-[#9A9AB0]');
+        });
+
+        if (name === 'home') renderHome();
+        if (name === 'shorts') renderShorts();
+        if (name === 'videos') renderVideosView();
+        if (name === 'saved') renderSavedGrid();
+        if (name === 'play') renderPlayView();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        refreshIcons();
+      }
+
+      // ============================================================
+      // CATEGORY CHIPS
+      // ============================================================
+      function renderCategoryChips(containerId) {
+        const el = document.getElementById(containerId);
+        el.innerHTML = CATEGORIES.map(cat => {
+          const active = state.category === cat.id;
+          return `<button type="button" data-cat="${cat.id}" class="cat-chip shrink-0 rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+            active
+              ? 'gradient-brand text-white shadow-md shadow-[#FF4D6D]/25'
+              : 'border border-[#282838] bg-[#14141D] text-[#C6C6D8] hover:border-[#FF4D6D]/60 hover:text-white'
+          }">${escapeHTML(cat.label)}</button>`;
+        }).join('');
+        el.querySelectorAll('.cat-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.category = btn.dataset.cat;
+            state.homeVisibleCount = 8;
+            renderHome();
+            renderVideosView();
+          });
+        });
+      }
+
+      // ============================================================
+      // CARD RENDERERS
+      // ============================================================
+      function buildLongCardHTML(v, keySuffix) {
+        const liked = !!state.likes[v.id];
+        const saved = state.saved.includes(v.id);
+        return `
+          <article class="card-hover group flex flex-col overflow-hidden rounded-2xl border border-[#282838] bg-[#14141D]">
+            <button type="button" data-open-video="${v.id}" class="relative block aspect-video w-full overflow-hidden bg-black text-left focus:outline-none">
+              <img
+                src="${thumbUrl(v.id, 'hqdefault')}"
+                alt="${escapeHTML(v.title)}"
+                loading="lazy"
+                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                onerror="this.onerror=null;this.src='${thumbUrl(v.id, 'mqdefault')}';"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <span class="absolute bottom-2 right-2 rounded-md bg-black/80 px-2 py-0.5 text-[11px] font-bold text-white">${escapeHTML(v.durationLabel)}</span>
+              <span class="absolute left-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[10px] font-semibold text-white backdrop-blur">${escapeHTML(v.source)}</span>
+              <div class="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100">
+                <div class="gradient-brand flex h-12 w-12 items-center justify-center rounded-full text-white shadow-xl">
+                  <i data-lucide="play" class="h-5 w-5 fill-current"></i>
+                </div>
+              </div>
+            </button>
+            <div class="flex flex-1 flex-col justify-between gap-3 p-3.5">
+              <div>
+                <button type="button" data-open-video="${v.id}" class="text-left focus:outline-none">
+                  <h3 class="line-clamp-2 text-sm font-bold leading-snug text-white group-hover:text-[#FF8C42] transition">${escapeHTML(v.title)}</h3>
+                </button>
+                <p class="mt-1 text-xs font-medium text-[#9A9AB0]">${escapeHTML(v.channel)}</p>
+              </div>
+              <div class="flex items-center justify-between border-t border-[#282838]/70 pt-2.5">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" data-like="${v.id}" data-key="${keySuffix}" class="flex h-8 w-8 items-center justify-center rounded-lg transition ${liked ? 'bg-[#FF4D6D]/15 text-[#FF4D6D]' : 'bg-[#1C1C28] text-[#9A9AB0] hover:text-white'}" aria-label="Yoqtirish">
+                    <i data-lucide="heart" class="h-4 w-4 ${liked ? 'fill-current' : ''}"></i>
+                  </button>
+                  <button type="button" data-save="${v.id}" class="flex h-8 w-8 items-center justify-center rounded-lg transition ${saved ? 'bg-amber-400/15 text-amber-300' : 'bg-[#1C1C28] text-[#9A9AB0] hover:text-white'}" aria-label="Saqlash">
+                    <i data-lucide="bookmark" class="h-4 w-4 ${saved ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+                <button type="button" data-share="${v.id}" class="flex h-8 items-center gap-1 rounded-lg bg-[#1C1C28] px-2.5 text-[11px] font-semibold text-[#C6C6D8] transition hover:text-white">
+                  <i data-lucide="share-2" class="h-3.5 w-3.5"></i>
+                  Ulashish
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function bindCardActions(container) {
+        container.querySelectorAll('[data-open-video]').forEach(el => {
+          el.addEventListener('click', () => openVideoModal(el.dataset.openVideo));
+        });
+        container.querySelectorAll('[data-like]').forEach(el => {
+          el.addEventListener('click', e => {
+            e.stopPropagation();
+            toggleLike(el.dataset.like);
+          });
+        });
+        container.querySelectorAll('[data-save]').forEach(el => {
+          el.addEventListener('click', e => {
+            e.stopPropagation();
+            toggleSave(el.dataset.save);
+          });
+        });
+        container.querySelectorAll('[data-share]').forEach(el => {
+          el.addEventListener('click', e => {
+            e.stopPropagation();
+            shareVideo(el.dataset.share);
+          });
+        });
+      }
+
+      // ============================================================
+      // HOME VIEW
+      // ============================================================
+      function renderHero() {
+        const hero = getVideoById('MrVhW2Z8f20') || VIDEOS[0];
+        document.getElementById('heroBanner').innerHTML = `
+          <div class="relative grid grid-cols-1 items-center gap-4 md:grid-cols-12">
+            <div class="relative aspect-video w-full overflow-hidden md:col-span-7 md:aspect-[16/9]">
+              <img src="${thumbUrl(hero.id, 'maxresdefault')}" alt="${escapeHTML(hero.title)}" class="h-full w-full object-cover" onerror="this.onerror=null;this.src='${thumbUrl(hero.id, 'hqdefault')}';" />
+              <div class="absolute inset-0 bg-gradient-to-r from-transparent via-black/20 to-[#14141D] hidden md:block"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#14141D] via-transparent to-transparent md:hidden"></div>
+              <span class="gradient-brand absolute left-4 top-4 rounded-full px-3 py-1 text-[11px] font-bold text-white shadow-lg">🔥 Top Vayn</span>
+            </div>
+            <div class="space-y-4 p-5 pt-0 md:col-span-5 md:p-7 md:pl-2">
+              <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#9A9AB0]">
+                <span class="text-[#FF8C42]">${escapeHTML(hero.channel)}</span>
+                <span>•</span>
+                <span>${escapeHTML(hero.durationLabel)}</span>
+                <span>•</span>
+                <span class="text-emerald-400">52+ real video</span>
+              </div>
+              <h1 class="text-2xl font-extrabold leading-tight text-white sm:text-3xl">${escapeHTML(hero.title)}</h1>
+              <p class="text-sm text-[#B4B4C8]">Oʻzbekistonning eng mashhur vaynerlari va hajviy jamoalari — Shorts va katta video formatida, cheksiz lenta bilan.</p>
+              <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                <button type="button" id="heroPlayBtn" class="gradient-brand flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#FF4D6D]/30 transition hover:opacity-95">
+                  <i data-lucide="play" class="h-4 w-4 fill-current"></i>
+                  Hozir koʻrish
+                </button>
+                <button type="button" id="heroShortsBtn" class="flex items-center gap-2 rounded-full border border-[#282838] bg-[#1C1C28] px-5 py-2.5 text-sm font-semibold text-white transition hover:border-[#FF4D6D]">
+                  <i data-lucide="zap" class="h-4 w-4 text-[#FF8C42]"></i>
+                  Shorts ochish
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('heroPlayBtn').addEventListener('click', () => openVideoModal(hero.id));
+        document.getElementById('heroShortsBtn').addEventListener('click', () => switchView('shorts'));
+      }
+
+      function renderHomeShortsRow() {
+        const list = getFilteredShorts().slice(0, 12);
+        const row = document.getElementById('homeShortsRow');
+        row.innerHTML = list.map((v, i) => `
+          <button type="button" data-short-idx="${i}" class="card-hover group relative aspect-[9/14] overflow-hidden rounded-2xl border border-[#282838] bg-black text-left focus:outline-none">
+            <img
+              src="${thumbUrl(v.id, 'hqdefault')}"
+              alt="${escapeHTML(v.title)}"
+              loading="lazy"
+              class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
+            <span class="absolute left-2 top-2 rounded-md bg-[#FF4D6D] px-1.5 py-0.5 text-[10px] font-bold text-white">${escapeHTML(v.durationLabel)}</span>
+            <div class="absolute bottom-2.5 left-2.5 right-2.5">
+              <p class="line-clamp-2 text-xs font-bold leading-snug text-white">${escapeHTML(v.title)}</p>
+              <p class="mt-0.5 text-[10px] font-medium text-[#C6C6D8]">${escapeHTML(v.channel)}</p>
+            </div>
+          </button>
+        `).join('');
+        row.querySelectorAll('[data-short-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.shortIndex = Number(btn.dataset.shortIdx) || 0;
+            switchView('shorts');
+            setTimeout(() => scrollToShort(state.shortIndex), 80);
+          });
+        });
+      }
+
+      function renderHomeLongGrid() {
+        const base = getFilteredLong();
+        const grid = document.getElementById('homeLongGrid');
+        const badge = document.getElementById('homeBatchBadge');
+        if (!base.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-[#282838] bg-[#14141D] p-10 text-center text-sm text-[#9A9AB0]">"${escapeHTML(state.search)}" boʻyicha katta video topilmadi. Boshqa soʻz bilan qidirib koʻring.</div>`;
+          badge.textContent = '0 ta';
+          return;
+        }
+        const items = [];
+        for (let i = 0; i < state.homeVisibleCount; i++) {
+          items.push(base[i % base.length]);
+        }
+        const cycle = Math.ceil(state.homeVisibleCount / base.length);
+        badge.textContent = items.length + ' ta koʻrsatilmoqda' + (cycle > 1 ? ' • Cheksiz aylanish #' + cycle : '');
+        grid.innerHTML = items.map((v, idx) => buildLongCardHTML(v, 'home-' + idx)).join('');
+        bindCardActions(grid);
+        refreshIcons();
+      }
+
+      function renderHome() {
+        renderHero();
+        renderCategoryChips('homeCategories');
+        renderHomeShortsRow();
+        renderHomeLongGrid();
+        refreshIcons();
+      }
+
+      // ============================================================
+      // SHORTS VIEW (Vertical Infinite Feed)
+      // ============================================================
+      function renderShorts() {
+        const list = getFilteredShorts();
+        const container = document.getElementById('shortsContainer');
+        container.innerHTML = list.map((v, idx) => {
+          const liked = !!state.likes[v.id];
+          const saved = state.saved.includes(v.id);
+          const commentCount = (state.comments[v.id] || []).length;
+          return `
+            <div class="short-slide relative flex w-full items-center justify-center bg-[#060609]" data-slide-index="${idx}" data-video-id="${v.id}">
+              <!-- Media Slot -->
+              <div class="relative h-full w-full" data-player-slot="${v.id}">
+                <img src="${thumbUrl(v.id, 'hqdefault')}" alt="${escapeHTML(v.title)}" class="h-full w-full object-cover opacity-90" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/40"></div>
+                <button type="button" data-play-short="${v.id}" class="absolute inset-0 flex flex-col items-center justify-center gap-3 focus:outline-none">
+                  <span class="gradient-brand flex h-16 w-16 items-center justify-center rounded-full text-white shadow-2xl shadow-[#FF4D6D]/40 transition hover:scale-105">
+                    <i data-lucide="play" class="h-7 w-7 fill-current ml-0.5"></i>
+                  </span>
+                  <span class="rounded-full bg-black/60 px-3.5 py-1 text-xs font-semibold text-white backdrop-blur">Tomosha qilish (${escapeHTML(v.durationLabel)})</span>
+                </button>
+              </div>
+
+              <!-- Info Overlay -->
+              <div class="pointer-events-none absolute bottom-5 left-4 right-20 space-y-1.5">
+                <div class="flex items-center gap-2">
+                  <span class="rounded-md bg-[#FF4D6D] px-2 py-0.5 text-[10px] font-bold text-white">${escapeHTML(v.source)}</span>
+                  <span class="text-xs font-bold text-white drop-shadow">@${escapeHTML(v.channel)}</span>
+                </div>
+                <p class="line-clamp-2 text-sm font-bold leading-snug text-white drop-shadow">${escapeHTML(v.title)}</p>
+              </div>
+
+              <!-- Floating Actions -->
+              <div class="absolute bottom-6 right-3 flex flex-col items-center gap-3.5 z-10">
+                <button type="button" data-short-like="${v.id}" class="flex flex-col items-center gap-1 focus:outline-none">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 backdrop-blur transition ${liked ? 'text-[#FF4D6D]' : 'text-white'}">
+                    <i data-lucide="heart" class="h-5 w-5 ${liked ? 'fill-current' : ''}"></i>
+                  </span>
+                  <span class="text-[10px] font-bold text-white">Layk</span>
+                </button>
+                <button type="button" data-short-comment="${v.id}" class="flex flex-col items-center gap-1 focus:outline-none">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur">
+                    <i data-lucide="message-circle" class="h-5 w-5"></i>
+                  </span>
+                  <span class="text-[10px] font-bold text-white" data-comment-count-for="${v.id}">${commentCount}</span>
+                </button>
+                <button type="button" data-short-save="${v.id}" class="flex flex-col items-center gap-1 focus:outline-none">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 backdrop-blur transition ${saved ? 'text-amber-300' : 'text-white'}">
+                    <i data-lucide="bookmark" class="h-5 w-5 ${saved ? 'fill-current' : ''}"></i>
+                  </span>
+                  <span class="text-[10px] font-bold text-white">Saqlash</span>
+                </button>
+                <button type="button" data-short-share="${v.id}" class="flex flex-col items-center gap-1 focus:outline-none">
+                  <span class="flex h-11 w-11 items-center justify-center rounded-full bg-black/55 text-white backdrop-blur">
+                    <i data-lucide="share-2" class="h-5 w-5"></i>
+                  </span>
+                  <span class="text-[10px] font-bold text-white">Ulashish</span>
+                </button>
+                <button type="button" data-short-report="${v.id}" class="flex flex-col items-center gap-1 focus:outline-none">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-full bg-black/55 text-amber-300 backdrop-blur">
+                    <i data-lucide="flag" class="h-4 w-4"></i>
+                  </span>
+                  <span class="text-[9px] font-bold text-white/80">Shikoyat</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-play-short]').forEach(btn => {
+          btn.addEventListener('click', () => mountShortIframe(btn.dataset.playShort));
+        });
+        container.querySelectorAll('[data-short-like]').forEach(btn => {
+          btn.addEventListener('click', () => toggleLike(btn.dataset.shortLike));
+        });
+        container.querySelectorAll('[data-short-save]').forEach(btn => {
+          btn.addEventListener('click', () => toggleSave(btn.dataset.shortSave));
+        });
+        container.querySelectorAll('[data-short-share]').forEach(btn => {
+          btn.addEventListener('click', () => shareVideo(btn.dataset.shortShare));
+        });
+        container.querySelectorAll('[data-short-comment]').forEach(btn => {
+          btn.addEventListener('click', () => openCommentDrawer(btn.dataset.shortComment));
+        });
+        container.querySelectorAll('[data-short-report]').forEach(btn => {
+          btn.addEventListener('click', () => openReportModal(btn.dataset.shortReport));
+        });
+
+        updateShortCounter();
+        container.onscroll = () => {
+          const h = container.clientHeight || 1;
+          const idx = Math.round(container.scrollTop / h);
+          if (idx !== state.shortIndex && idx >= 0 && idx < list.length) {
+            state.shortIndex = idx;
+            updateShortCounter();
+          }
+        };
+        refreshIcons();
+      }
+
+      function mountShortIframe(id) {
+        const slot = document.querySelector(`[data-player-slot="${id}"]`);
+        if (!slot) return;
+        slot.innerHTML = `<div class="video-box-short"><iframe src="https://www.youtube.com/embed/${id}?rel=0&playsinline=1" title="YouTube video" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
+        state.playingShortId = id;
+      }
+
+      function updateShortsActionStates() {
+        document.querySelectorAll('[data-short-like]').forEach(btn => {
+          const liked = !!state.likes[btn.dataset.shortLike];
+          const span = btn.querySelector('span');
+          span.className = 'flex h-11 w-11 items-center justify-center rounded-full bg-black/55 backdrop-blur transition ' + (liked ? 'text-[#FF4D6D] animate-heart' : 'text-white');
+          const icon = btn.querySelector('svg');
+          if (icon) icon.classList.toggle('fill-current', liked);
+        });
+        document.querySelectorAll('[data-short-save]').forEach(btn => {
+          const saved = state.saved.includes(btn.dataset.shortSave);
+          const span = btn.querySelector('span');
+          span.className = 'flex h-11 w-11 items-center justify-center rounded-full bg-black/55 backdrop-blur transition ' + (saved ? 'text-amber-300' : 'text-white');
+          const icon = btn.querySelector('svg');
+          if (icon) icon.classList.toggle('fill-current', saved);
+        });
+        document.querySelectorAll('[data-comment-count-for]').forEach(el => {
+          const id = el.dataset.commentCountFor;
+          el.textContent = (state.comments[id] || []).length;
+        });
+      }
+
+      function updateShortCounter() {
+        const total = getFilteredShorts().length;
+        document.getElementById('shortCounter').textContent = (state.shortIndex + 1) + ' / ' + total;
+      }
+
+      function scrollToShort(idx) {
+        const container = document.getElementById('shortsContainer');
+        const total = getFilteredShorts().length;
+        const wrapped = ((idx % total) + total) % total;
+        state.shortIndex = wrapped;
+        container.scrollTo({ top: wrapped * container.clientHeight, behavior: 'smooth' });
+        updateShortCounter();
+      }
+
+      // ============================================================
+      // LONG VIDEOS VIEW
+      // ============================================================
+      function renderVideosView() {
+        renderCategoryChips('videosCategories');
+        renderVideosGrid();
+      }
+      function renderVideosGrid() {
+        const list = getFilteredLong();
+        const grid = document.getElementById('videosGrid');
+        if (!list.length) {
+          grid.innerHTML = `<div class="col-span-full rounded-2xl border border-[#282838] bg-[#14141D] p-10 text-center text-sm text-[#9A9AB0]">Hech narsa topilmadi. Filtrni yoki qidiruvni oʻzgartirib koʻring.</div>`;
+          return;
+        }
+        grid.innerHTML = list.map((v, i) => buildLongCardHTML(v, 'vid-' + i)).join('');
+        bindCardActions(grid);
+        refreshIcons();
+      }
+
+      // ============================================================
+      // SAVED VIEW
+      // ============================================================
+      function renderSavedGrid() {
+        document.getElementById('savedCountLabel').textContent = state.saved.length;
+        const likedIds = Object.keys(state.likes).filter(k => state.likes[k]);
+        document.getElementById('likedCountLabel').textContent = likedIds.length;
+
+        document.querySelectorAll('.saved-tab-btn').forEach(btn => {
+          const active = btn.dataset.savedTab === state.savedTab;
+          btn.className = 'saved-tab-btn rounded-lg px-4 py-1.5 text-xs font-semibold transition ' +
+            (active ? 'gradient-brand text-white' : 'text-[#9A9AB0] hover:text-white');
+        });
+
+        const targetIds = state.savedTab === 'bookmarked' ? state.saved : likedIds;
+        const items = targetIds.map(id => getVideoById(id)).filter(Boolean);
+        const grid = document.getElementById('savedGrid');
+
+        if (!items.length) {
+          grid.innerHTML = `
+            <div class="col-span-full flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-[#282838] bg-[#14141D] p-12 text-center">
+              <i data-lucide="${state.savedTab === 'bookmarked' ? 'bookmark' : 'heart'}" class="h-8 w-8 text-[#9A9AB0]"></i>
+              <p class="text-sm font-semibold text-white">${state.savedTab === 'bookmarked' ? 'Hozircha saqlangan vayn yoʻq' : 'Hozircha yoqtirilgan vayn yoʻq'}</p>
+              <button type="button" id="emptyExploreBtn" class="gradient-brand rounded-full px-5 py-2 text-xs font-bold text-white">Vaynlarni koʻrish</button>
+            </div>
+          `;
+          document.getElementById('emptyExploreBtn').addEventListener('click', () => switchView('home'));
+          refreshIcons();
+          return;
+        }
+        grid.innerHTML = items.map((v, i) => buildLongCardHTML(v, 'saved-' + i)).join('');
+        bindCardActions(grid);
+        refreshIcons();
+      }
+
+      // ============================================================
+      // GOOGLE PLAY VIEW
+      // ============================================================
+      function renderPlayView() {
+        const listEl = document.getElementById('playChecklist');
+        const doneCount = PLAY_CHECKLIST.filter(i => state.playChecks[i.id]).length;
+        document.getElementById('checklistProgress').textContent = doneCount + '/' + PLAY_CHECKLIST.length;
+
+        listEl.innerHTML = PLAY_CHECKLIST.map(item => {
+          const checked = !!state.playChecks[item.id];
+          return `
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition ${checked ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-[#282838] bg-[#1C1C28]/70 hover:border-[#FF4D6D]/50'}">
+              <input type="checkbox" data-check-id="${item.id}" ${checked ? 'checked' : ''} class="mt-0.5 h-4 w-4 accent-emerald-400" />
+              <span class="text-xs font-medium leading-relaxed ${checked ? 'text-emerald-200 line-through opacity-85' : 'text-white'}">${escapeHTML(item.label)}</span>
+            </label>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-check-id]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            state.playChecks[cb.dataset.checkId] = cb.checked;
+            saveJSON('vinehub_play_checks', state.playChecks);
+            renderPlayView();
+          });
+        });
+
+        document.querySelectorAll('.policy-tab-btn').forEach(btn => {
+          const active = btn.dataset.policy === state.policyTab;
+          btn.className = 'policy-tab-btn flex-1 rounded-lg py-1.5 text-xs font-semibold transition ' +
+            (active ? 'bg-[#1C1C28] text-white border border-[#282838]' : 'text-[#9A9AB0] hover:text-white');
+        });
+
+        const policyEl = document.getElementById('policyContent');
+        if (state.policyTab === 'privacy') {
+          policyEl.innerHTML = `
+            <p><strong>1. Shaxsiy maʼlumotlar:</strong> VineHub foydalanuvchidan roʻyxatdan oʻtish, telefon raqami yoki joylashuv soʻramaydi. Layklar, saqlanganlar va izohlar faqat qurilmaning mahalliy xotirasida (localStorage) saqlanadi.</p>
+            <p><strong>2. Uchinchi tomon xizmatlari:</strong> Videolar rasmiy <em>YouTube IFrame Player</em> orqali koʻrsatiladi. Videoni oʻynatganingizda YouTube’ning maxfiylik qoidalari amal qiladi.</p>
+            <p><strong>3. Xavfsizlik:</strong> Nomunosib kontent uchrasa, har bir videodagi <em>Shikoyat</em> tugmasi orqali darhol xabar berishingiz mumkin.</p>
+          `;
+        } else if (state.policyTab === 'dmca') {
+          policyEl.innerHTML = `
+            <p><strong>Mualliflik huquqi hurmat qilinadi:</strong> VineHub Instagram, TikTok yoki YouTube’dan videolarni noqonuniy yuklab olmaydi va oʻz serverida saqlamaydi.</p>
+            <p>Barcha videolar rasmiy ochiq <em>embed</em> havola orqali asl muallif va kanal nomi bilan koʻrsatiladi. Google Play’ning <em>Intellectual Property</em> talabiga mos kelishi uchun istalgan muallif oʻz videosini shikoyat tugmasi orqali olib tashlashni soʻrashi mumkin.</p>
+          `;
+        } else {
+          policyEl.innerHTML = `
+            <p>Ushbu saytni Android ilova (.AAB) qilib Google Play Console’ga yuklash uchun <strong>Bubblewrap CLI</strong> dan foydalanishingiz mumkin:</p>
+            <pre class="overflow-x-auto rounded-xl border border-[#282838] bg-[#0B0B10] p-3 text-[11px] text-emerald-300">npm i -g @bubblewrap/cli
+bubblewrap init --manifest=https://sizning-domeningiz.uz/manifest.json
+bubblewrap build</pre>
+            <p class="text-xs text-[#9A9AB0]">Yaratilgan <code>app-release-bundle.aab</code> faylini toʻgʻridan-toʻgʻri Google Play Console’ga yuklaysiz.</p>
+          `;
+        }
+
+        // Reports log
+        document.getElementById('reportsCount').textContent = state.reports.length + ' ta';
+        const rList = document.getElementById('reportsList');
+        if (!state.reports.length) {
+          rList.innerHTML = 'Hozircha shikoyat yuborilmagan. Har bir videoda "Shikoyat" tugmasi mavjud.';
+        } else {
+          rList.innerHTML = state.reports.slice(0, 10).map(r => `
+            <div class="mb-2 flex items-start justify-between gap-2 rounded-xl border border-[#282838] bg-[#0B0B10] p-3">
+              <div>
+                <p class="font-bold text-white">${escapeHTML(r.title)}</p>
+                <p class="text-amber-300">${escapeHTML(r.reason)}${r.note ? ' — ' + escapeHTML(r.note) : ''}</p>
+              </div>
+              <span class="shrink-0 text-[10px] text-[#7C7C96]">${escapeHTML(r.time)}</span>
+            </div>
+          `).join('');
+        }
+        refreshIcons();
+      }
+
+      // ============================================================
+      // MODALS (Video Player, Comment Drawer, Report)
+      // ============================================================
+      function openVideoModal(id) {
+        const v = getVideoById(id);
+        if (!v) return;
+        state.activeModalId = id;
+        document.getElementById('modalIframe').src = 'https://www.youtube.com/embed/' + v.id + '?rel=0&playsinline=1';
+        document.getElementById('modalBadge').textContent = v.source;
+        document.getElementById('modalDuration').textContent = v.durationLabel;
+        document.getElementById('modalTitle').textContent = v.title;
+        document.getElementById('modalChannel').textContent = v.channel;
+        document.getElementById('modalYoutubeLink').href = 'https://www.youtube.com/watch?v=' + v.id;
+        updateModalActionButtons(id);
+        renderModalComments(id);
+        renderModalUpNext(id);
+        document.getElementById('videoModal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeVideoModal() {
+        state.activeModalId = null;
+        document.getElementById('modalIframe').src = 'about:blank';
+        document.getElementById('videoModal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function updateModalActionButtons(id) {
+        const liked = !!state.likes[id];
+        const saved = state.saved.includes(id);
+        const likeBtn = document.getElementById('modalLikeBtn');
+        likeBtn.className = 'flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition ' +
+          (liked ? 'border-[#FF4D6D] bg-[#FF4D6D]/15 text-[#FF4D6D]' : 'border-[#282838] bg-[#1C1C28] text-white hover:border-[#FF4D6D]');
+        document.getElementById('modalLikeText').textContent = liked ? 'Yoqtirildi' : 'Yoqtirish';
+
+        const saveBtn = document.getElementById('modalSaveBtn');
+        saveBtn.className = 'flex items-center gap-1.5 rounded-full border px-4 py-2 text-xs font-semibold transition ' +
+          (saved ? 'border-amber-400 bg-amber-400/15 text-amber-300' : 'border-[#282838] bg-[#1C1C28] text-white hover:border-[#FF4D6D]');
+        document.getElementById('modalSaveText').textContent = saved ? 'Saqlangan' : 'Saqlash';
+      }
+
+      function renderModalComments(id) {
+        const list = state.comments[id] || [];
+        document.getElementById('modalCommentCount').textContent = list.length;
+        const el = document.getElementById('modalCommentsList');
+        if (!list.length) {
+          el.innerHTML = '<p class="text-xs text-[#7C7C96]">Birinchi boʻlib izoh qoldiring!</p>';
+          return;
+        }
+        el.innerHTML = list.map(c => `
+          <div class="rounded-xl border border-[#282838] bg-[#1C1C28]/70 px-3 py-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-white">${escapeHTML(c.author)}</span>
+              <span class="text-[#7C7C96]">${escapeHTML(c.time)}</span>
+            </div>
+            <p class="mt-0.5 text-xs text-[#D4D4E4]">${escapeHTML(c.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      function renderModalUpNext(currentId) {
+        const list = VIDEOS.filter(v => v.id !== currentId && v.format === 'long').slice(0, 8);
+        const container = document.getElementById('modalUpNext');
+        container.innerHTML = list.map(v => `
+          <button type="button" data-next-id="${v.id}" class="flex w-full gap-2.5 rounded-xl p-1.5 text-left transition hover:bg-[#1C1C28]">
+            <div class="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg bg-black">
+              <img src="${thumbUrl(v.id, 'mqdefault')}" alt="${escapeHTML(v.title)}" class="h-full w-full object-cover" />
+              <span class="absolute bottom-1 right-1 rounded bg-black/80 px-1 text-[9px] font-bold text-white">${escapeHTML(v.durationLabel)}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="line-clamp-2 text-xs font-bold leading-snug text-white">${escapeHTML(v.title)}</p>
+              <p class="mt-0.5 text-[10px] text-[#9A9AB0]">${escapeHTML(v.channel)}</p>
+            </div>
+          </button>
+        `).join('');
+        container.querySelectorAll('[data-next-id]').forEach(btn => {
+          btn.addEventListener('click', () => openVideoModal(btn.dataset.nextId));
+        });
+      }
+
+      function openCommentDrawer(id) {
+        state.activeDrawerId = id;
+        renderDrawerComments(id);
+        document.getElementById('commentDrawer').classList.remove('hidden');
+      }
+      function renderDrawerComments(id) {
+        const list = state.comments[id] || [];
+        document.getElementById('drawerCommentCount').textContent = list.length;
+        const el = document.getElementById('drawerCommentsList');
+        if (!list.length) {
+          el.innerHTML = '<p class="text-xs text-[#7C7C96]">Hozircha izoh yoʻq. Birinchi boʻlib yozing!</p>';
+          return;
+        }
+        el.innerHTML = list.map(c => `
+          <div class="rounded-xl border border-[#282838] bg-[#1C1C28] px-3 py-2">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-bold text-white">${escapeHTML(c.author)}</span>
+              <span class="text-[#7C7C96]">${escapeHTML(c.time)}</span>
+            </div>
+            <p class="mt-0.5 text-xs text-[#D4D4E4]">${escapeHTML(c.text)}</p>
+          </div>
+        `).join('');
+      }
+
+      function openReportModal(id) {
+        const v = getVideoById(id);
+        if (!v) return;
+        state.activeReportId = id;
+        document.getElementById('reportVideoTitle').textContent = v.title;
+        document.getElementById('reportNote').value = '';
+        document.getElementById('reportModal').classList.remove('hidden');
+      }
+
+      // ============================================================
+      // WIRE EVENTS
+      // ============================================================
+      document.getElementById('brandBtn').addEventListener('click', () => switchView('home'));
+      document.getElementById('openAllShortsBtn').addEventListener('click', () => switchView('shorts'));
+
+      document.querySelectorAll('[data-nav]').forEach(btn => {
+        btn.addEventListener('click', () => switchView(btn.dataset.nav));
+      });
+
+      document.getElementById('mobileSearchToggle').addEventListener('click', () => {
+        document.getElementById('mobileSearchBar').classList.toggle('hidden');
+        document.getElementById('mobileSearchInput').focus();
+      });
+
+      function handleSearch(val) {
+        state.search = val.trim();
+        document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+        state.homeVisibleCount = 8;
+        if (state.view === 'home') {
+          renderHomeShortsRow();
+          renderHomeLongGrid();
+        } else if (state.view === 'videos') {
+          renderVideosGrid();
+        } else if (state.view === 'shorts') {
+          renderShorts();
+        }
+      }
+      document.getElementById('searchInput').addEventListener('input', e => {
+        document.getElementById('mobileSearchInput').value = e.target.value;
+        handleSearch(e.target.value);
+      });
+      document.getElementById('mobileSearchInput').addEventListener('input', e => {
+        document.getElementById('searchInput').value = e.target.value;
+        handleSearch(e.target.value);
+      });
+      document.getElementById('clearSearchBtn').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('mobileSearchInput').value = '';
+        handleSearch('');
+      });
+
+      document.getElementById('loadMoreHomeBtn').addEventListener('click', () => {
+        state.homeVisibleCount += 8;
+        renderHomeLongGrid();
+        showToast('Yana 8 ta vayn yuklandi');
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', e => {
+        state.sortBy = e.target.value;
+        renderVideosGrid();
+      });
+
+      document.querySelectorAll('.saved-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.savedTab = btn.dataset.savedTab;
+          renderSavedGrid();
+        });
+      });
+
+      document.querySelectorAll('.policy-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.policyTab = btn.dataset.policy;
+          renderPlayView();
+        });
+      });
+
+      document.getElementById('shortPrevBtn').addEventListener('click', () => scrollToShort(state.shortIndex - 1));
+      document.getElementById('shortNextBtn').addEventListener('click', () => scrollToShort(state.shortIndex + 1));
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          closeVideoModal();
+          document.getElementById('commentDrawer').classList.add('hidden');
+          document.getElementById('reportModal').classList.add('hidden');
+        }
+        if (state.view === 'shorts' && !state.activeModalId && document.activeElement.tagName !== 'INPUT') {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            scrollToShort(state.shortIndex + 1);
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            scrollToShort(state.shortIndex - 1);
+          }
+        }
+      });
+
+      // Video Modal events
+      document.getElementById('closeVideoModal').addEventListener('click', closeVideoModal);
+      document.getElementById('videoModal').addEventListener('click', e => {
+        if (e.target.id === 'videoModal') closeVideoModal();
+      });
+      document.getElementById('modalLikeBtn').addEventListener('click', () => {
+        if (state.activeModalId) toggleLike(state.activeModalId);
+      });
+      document.getElementById('modalSaveBtn').addEventListener('click', () => {
+        if (state.activeModalId) toggleSave(state.activeModalId);
+      });
+      document.getElementById('modalShareBtn').addEventListener('click', () => {
+        if (state.activeModalId) shareVideo(state.activeModalId);
+      });
+      document.getElementById('modalReportBtn').addEventListener('click', () => {
+        if (state.activeModalId) openReportModal(state.activeModalId);
+      });
+      document.getElementById('modalCommentForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!state.activeModalId) return;
+        const input = document.getElementById('modalCommentInput');
+        addComment(state.activeModalId, input.value);
+        input.value = '';
+        renderModalComments(state.activeModalId);
+        updateShortsActionStates();
+      });
+
+      // Shorts Comment Drawer events
+      document.getElementById('closeCommentDrawer').addEventListener('click', () => {
+        document.getElementById('commentDrawer').classList.add('hidden');
+      });
+      document.getElementById('commentDrawer').addEventListener('click', e => {
+        if (e.target.id === 'commentDrawer') document.getElementById('commentDrawer').classList.add('hidden');
+      });
+      document.getElementById('drawerCommentForm').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!state.activeDrawerId) return;
+        const input = document.getElementById('drawerCommentInput');
+        addComment(state.activeDrawerId, input.value);
+        input.value = '';
+        renderDrawerComments(state.activeDrawerId);
+        updateShortsActionStates();
+      });
+
+      // Report Modal events
+      document.getElementById('closeReportModal').addEventListener('click', () => {
+        document.getElementById('reportModal').classList.add('hidden');
+      });
+      document.getElementById('reportForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const v = getVideoById(state.activeReportId);
+        const reason = (document.querySelector('input[name="reportReason"]:checked') || {}).value || 'Shikoyat';
+        const note = document.getElementById('reportNote').value.trim();
+        state.reports.unshift({
+          videoId: state.activeReportId,
+          title: v ? v.title : 'Video',
+          reason,
+          note,
+          time: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })
+        });
+        saveJSON('vinehub_reports', state.reports);
+        document.getElementById('reportModal').classList.add('hidden');
+        showToast('✅ Shikoyatingiz qabul qilindi');
+        if (state.view === 'play') renderPlayView();
+      });
+
+      // Manifest download & copy
+      document.getElementById('downloadManifestBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(PWA_MANIFEST, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'manifest.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('manifest.json yuklab olindi!');
+      });
+      document.getElementById('copyManifestBtn').addEventListener('click', () => {
+        copyText(JSON.stringify(PWA_MANIFEST, null, 2), 'manifest.json nusxalandi!');
+      });
+
+      // Infinite scroll observer for Home
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting && state.view === 'home' && !state.search) {
+            if (state.homeVisibleCount < 48) {
+              state.homeVisibleCount += 8;
+              renderHomeLongGrid();
+            }
+          }
+        }, { rootMargin: '250px' });
+        observer.observe(document.getElementById('homeScrollSentinel'));
+      }
+
+      // Initialize
+      switchView('home');
+    })();
+  </script>
+</body>
+</html>
